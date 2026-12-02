@@ -480,11 +480,9 @@
   height: clamp(380px, 56vh, 560px);
   border-radius: 28px;
   border: 1px solid rgba(212, 175, 119, 0.25);
-  background: radial-gradient(
-    circle at 50% 48%,
-    rgba(128, 15, 47, 0.42),
-    rgba(36, 6, 20, 0.72)
-  );
+  background: radial-gradient(circle at 50% 48%,
+      rgba(128, 15, 47, 0.42),
+      rgba(36, 6, 20, 0.72));
   overflow: hidden;
 }
 
@@ -559,6 +557,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -775,11 +774,9 @@
   height: 280px;
   margin: 14px 0;
   border-radius: 18px;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(128, 15, 47, 0.45),
-    rgba(36, 6, 20, 0.85)
-  );
+  background: radial-gradient(circle at 50% 50%,
+      rgba(128, 15, 47, 0.45),
+      rgba(36, 6, 20, 0.85));
   border: 1px solid rgba(212, 175, 119, 0.18);
   overflow: hidden;
 }
@@ -915,11 +912,9 @@
   padding: 46px;
   border-radius: 28px;
   border: 1px solid rgba(212, 175, 119, 0.26);
-  background: radial-gradient(
-    circle at 75% 40%,
-    rgba(128, 15, 47, 0.35),
-    rgba(36, 6, 20, 0.92)
-  );
+  background: radial-gradient(circle at 75% 40%,
+      rgba(128, 15, 47, 0.35),
+      rgba(36, 6, 20, 0.92));
   align-items: center;
 }
 
@@ -1141,11 +1136,9 @@
   height: 410px;
   border-radius: 22px;
   border: 1px solid rgba(212, 175, 119, 0.22);
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(128, 15, 47, 0.28),
-    rgba(22, 4, 13, 0.92)
-  );
+  background: radial-gradient(circle at 50% 50%,
+      rgba(128, 15, 47, 0.28),
+      rgba(22, 4, 13, 0.92));
   overflow: hidden;
   cursor: grab;
 }
@@ -1270,12 +1263,10 @@
 .svw-founder-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(36, 6, 20, 0.88) 0%,
-    rgba(36, 6, 20, 0.18) 45%,
-    transparent 100%
-  );
+  background: linear-gradient(to top,
+      rgba(36, 6, 20, 0.88) 0%,
+      rgba(36, 6, 20, 0.18) 45%,
+      transparent 100%);
   z-index: 2;
 }
 
@@ -2471,6 +2462,7 @@
    RESPONSIVE BREAKPOINTS
 ========================================================= */
 @media (max-width: 1040px) {
+
   .svw-hero-inner,
   .svw-services-layout,
   .svw-showroom-card,
@@ -2496,6 +2488,7 @@
 }
 
 @media (max-width: 900px) {
+
   .svw-nav-links,
   .svw-nav-cta {
     display: none;
@@ -2539,6 +2532,7 @@
 }
 
 @media (max-width: 680px) {
+
   .svw-services,
   .svw-projects,
   .svw-about,
@@ -2578,5 +2572,260 @@
 
   .svw-scroll-indicator {
     display: none;
+  }
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVENESS FIX
+========================================================= */
+
+@media (max-width: 1040px) {
+
+  .svw-hero-inner,
+  .svw-services-layout,
+  .svw-showroom-card,
+  .svw-about-grid,
+  .svw-name-story-grid,
+  .svw-reviews-layout,
+  .svw-contact-grid,
+  .svw-header-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svw-hero-inner>*,
+  .svw-services-layout>*,
+  .svw-showroom-card>*,
+  .svw-about-grid>*,
+  .svw-reviews-layout>*,
+  .svw-contact-grid>* {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+
+  .svw-portfolio,
+  .svw-portfolio * {
+    box-sizing: border-box;
+  }
+
+  .svw-portfolio {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .svw-container,
+  .svw-hero-inner {
+    width: 92%;
+    max-width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+  }
+
+  /* Hero Section */
+
+  .svw-hero {
+    min-height: auto;
+    padding: 36px 0 48px;
+  }
+
+  .svw-hero-inner {
+    gap: 28px;
+  }
+
+  .svw-hero-content,
+  .svw-hero-stage {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .svw-hero-kicker {
+    max-width: 100%;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    white-space: normal;
+    line-height: 1.5;
+  }
+
+  .svw-kicker-dot {
+    flex-shrink: 0;
+  }
+
+  .svw-hero-title {
+    font-size: clamp(2.2rem, 9vw, 3.4rem);
+    line-height: 1.05;
+    overflow-wrap: break-word;
+  }
+
+  .svw-beyond-ordinary {
+    font-size: 1.15rem;
+  }
+
+  .svw-hero-description {
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  /* Hero Buttons */
+
+  .svw-hero-buttons {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .svw-hero-buttons>* {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Service Labels */
+
+  .svw-hero-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+    font-size: 11px;
+    margin-top: 26px;
+  }
+
+  .svw-hero-pillars span {
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .svw-hero-pillars svg {
+    flex-shrink: 0;
+  }
+
+  /* Mobile 3D Sculpture */
+
+  .svw-stage-frame {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: clamp(280px, 95vw, 400px);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .svw-hero-canvas-wrap {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .svw-hero-canvas-wrap canvas {
+    display: block;
+    max-width: 100%;
+    touch-action: pan-y;
+  }
+
+  .svw-stage-caption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .svw-stage-caption small {
+    font-size: 8px;
+  }
+
+  /* Other Website Sections */
+
+  .svw-section-header h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .svw-showroom-visual,
+  .svw-services-stage-col,
+  .svw-service-stage-card,
+  .svw-project-3d-stage,
+  .svw-review-form-card,
+  .svw-enquiry-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .svw-process-grid,
+  .svw-field-row,
+  .svw-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svw-project-rail {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .svw-reviews-summary-card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .svw-field-group input,
+  .svw-field-group select,
+  .svw-field-group textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .svw-contact-method,
+  .svw-review-author,
+  .svw-footer-contact-links {
+    overflow-wrap: anywhere;
+  }
+
+  .svw-admin-actions,
+  .svw-admin-tabs,
+  .svw-enquiry-header {
+    flex-wrap: wrap;
+  }
+
+  .svw-admin-modal {
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .svw-menu-button {
+    flex-shrink: 0;
+  }
+
+  .svw-fallback-orbit--outer {
+    width: min(240px, 75%);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .svw-fallback-orbit--inner {
+    width: min(170px, 55%);
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+/* Disable desktop cursor on touch devices */
+
+@media (hover: none),
+(pointer: coarse) {
+
+  .svw-cursor-dot,
+  .svw-cursor-ring {
+    display: none !important;
   }
 }
