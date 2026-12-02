@@ -1,0 +1,1440 @@
+﻿/* =========================================
+   NOVA SPACE
+========================================= */
+
+.nova-demo-page {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #1d1d1b;
+  background: #e9e7e1;
+  font-family: "DM Sans", sans-serif;
+}
+
+.nova-back {
+  position: fixed;
+  left: 25px;
+  bottom: 25px;
+  z-index: 1800;
+
+  padding: 12px 17px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 0;
+  border-radius: 2px;
+
+  color: #f3f1eb;
+  background: #1c1c1a;
+
+  cursor: pointer;
+
+  box-shadow: 0 12px 35px rgba(0,0,0,.18);
+
+  transition: .3s ease;
+}
+
+.nova-back:hover {
+  transform: translateY(-4px);
+}
+
+
+/* NAVIGATION */
+
+.nova-navbar {
+  width: min(94%, 1500px);
+  height: 90px;
+
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  position: relative;
+  z-index: 100;
+
+  border-bottom: 1px solid rgba(0,0,0,.16);
+}
+
+.nova-logo {
+  color: #1d1d1b;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+.nova-logo span {
+  margin-left: 5px;
+
+  color: #8b887f;
+
+  font-weight: 400;
+}
+
+.nova-navlinks {
+  display: flex;
+  gap: 37px;
+}
+
+.nova-navlinks a {
+  color: #595852;
+
+  font-size: 11px;
+
+  transition: color .3s ease;
+}
+
+.nova-navlinks a:hover {
+  color: #111;
+}
+
+.nova-contact-nav {
+  justify-self: end;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 11px 16px;
+
+  border: 1px solid #252522;
+
+  color: #252522;
+  background: transparent;
+
+  cursor: pointer;
+
+  transition: .3s ease;
+}
+
+.nova-contact-nav:hover {
+  color: #eeeae2;
+  background: #252522;
+}
+
+.nova-mobile-button {
+  display: none;
+
+  border: 0;
+
+  color: #1d1d1b;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.nova-mobile-menu {
+  display: none;
+}
+
+
+/* HERO */
+
+.nova-hero {
+  width: min(94%, 1500px);
+
+  margin: auto;
+
+  padding: 90px 0 120px;
+}
+
+.nova-hero-top > span {
+  color: #74736c;
+
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.nova-hero-top h1 {
+  max-width: 1300px;
+
+  margin-top: 35px;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(5rem, 12vw, 12rem);
+  font-weight: 500;
+
+  line-height: .72;
+  letter-spacing: -12px;
+}
+
+.nova-hero-top h1 span {
+  color: #9a968b;
+
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.nova-hero-bottom {
+  margin: 70px 0 45px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 40px;
+}
+
+.nova-hero-bottom p {
+  max-width: 450px;
+
+  color: #6d6b64;
+
+  font-family: Georgia, serif;
+
+  font-size: 16px;
+
+  line-height: 1.7;
+}
+
+.nova-hero-bottom a {
+  padding-bottom: 7px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  border-bottom: 1px solid #2b2b28;
+
+  color: #2b2b28;
+
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+
+/* HERO ARCHITECTURE */
+
+.nova-hero-architecture {
+  height: 650px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      115deg,
+      #bbb6ab,
+      #d5d0c5 55%,
+      #a8a398
+    );
+}
+
+.architecture-wall {
+  position: absolute;
+
+  background: #d9d5cc;
+}
+
+.wall-one {
+  width: 43%;
+  height: 100%;
+
+  left: 0;
+  top: 0;
+
+  transform: skewY(-3deg);
+}
+
+.wall-two {
+  width: 38%;
+  height: 100%;
+
+  right: 0;
+  top: 0;
+
+  background: #bbb6ac;
+}
+
+.architecture-window {
+  width: 30%;
+  height: 68%;
+
+  position: absolute;
+  right: 12%;
+  top: 9%;
+
+  border: 13px solid #363734;
+
+  background:
+    linear-gradient(
+      150deg,
+      #b6c0bd,
+      #7c8988
+    );
+
+  box-shadow:
+    inset 40px 0 70px rgba(255,255,255,.15);
+}
+
+.architecture-window::before {
+  content: "";
+
+  width: 8px;
+  height: 100%;
+
+  position: absolute;
+  left: 50%;
+
+  background: #363734;
+}
+
+.architecture-floor {
+  width: 100%;
+  height: 28%;
+
+  position: absolute;
+  bottom: 0;
+
+  background:
+    linear-gradient(
+      10deg,
+      #837d72,
+      #aaa397
+    );
+}
+
+.architecture-chair {
+  width: 180px;
+  height: 170px;
+
+  position: absolute;
+  left: 30%;
+  bottom: 12%;
+
+  border-radius: 70px 70px 15px 15px;
+
+  background: #5f5c55;
+
+  box-shadow:
+    25px 30px 40px rgba(0,0,0,.17);
+}
+
+.architecture-chair::before,
+.architecture-chair::after {
+  content: "";
+
+  width: 15px;
+  height: 95px;
+
+  position: absolute;
+  bottom: -75px;
+
+  background: #373733;
+}
+
+.architecture-chair::before {
+  left: 30px;
+}
+
+.architecture-chair::after {
+  right: 30px;
+}
+
+.nova-image-caption {
+  position: absolute;
+  right: 25px;
+  bottom: 20px;
+
+  color: rgba(255,255,255,.8);
+
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+
+/* PHILOSOPHY */
+
+.nova-philosophy {
+  width: min(90%, 1250px);
+
+  margin: auto;
+
+  padding: 160px 0;
+
+  display: grid;
+  grid-template-columns: .35fr 1fr;
+
+  gap: 60px;
+}
+
+.nova-section-number {
+  color: #a09c91;
+
+  font-size: 11px;
+}
+
+.nova-philosophy > div > span {
+  color: #8a867c;
+
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.nova-philosophy h2 {
+  max-width: 950px;
+
+  margin-top: 25px;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 400;
+
+  line-height: .9;
+  letter-spacing: -7px;
+}
+
+.nova-philosophy h2 em {
+  color: #969287;
+
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.nova-philosophy p {
+  max-width: 550px;
+
+  margin: 45px 0 0 auto;
+
+  color: #6e6b63;
+
+  font-family: Georgia, serif;
+
+  line-height: 1.8;
+}
+
+
+/* PROJECTS */
+
+.nova-projects-section {
+  padding: 130px max(3vw, 25px);
+
+  color: #e9e6df;
+  background: #20201e;
+}
+
+.nova-project-heading {
+  max-width: 1450px;
+
+  margin: auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.nova-project-heading span {
+  color: #8e8d87;
+
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.nova-project-heading h2 {
+  margin-top: 10px;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 400;
+
+  letter-spacing: -7px;
+}
+
+.nova-project-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nova-project-controls button {
+  width: 45px;
+  height: 45px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255,255,255,.2);
+
+  color: white;
+  background: transparent;
+
+  cursor: pointer;
+
+  transition: .3s ease;
+}
+
+.nova-project-controls button:hover {
+  color: #20201e;
+  background: white;
+}
+
+.nova-featured-project {
+  max-width: 1450px;
+
+  margin: 55px auto 0;
+
+  display: grid;
+  grid-template-columns: 1.35fr .65fr;
+
+  gap: 55px;
+}
+
+.nova-project-visual {
+  height: 620px;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.nova-serene {
+  background: #c5beb0;
+}
+
+.nova-atelier {
+  background: #a9aaa4;
+}
+
+.nova-terra {
+  background: #c2aa91;
+}
+
+.nova-room {
+  width: 100%;
+  height: 100%;
+
+  position: relative;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.15),
+      transparent
+    );
+}
+
+.room-ceiling {
+  height: 20%;
+
+  background: rgba(255,255,255,.17);
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    85% 100%,
+    10% 100%
+  );
+}
+
+.room-window {
+  width: 31%;
+  height: 48%;
+
+  position: absolute;
+  right: 8%;
+  top: 18%;
+
+  border: 10px solid #3f403c;
+
+  background:
+    linear-gradient(
+      150deg,
+      #d9ded9,
+      #89928d
+    );
+}
+
+.room-sofa {
+  width: 45%;
+  height: 140px;
+
+  position: absolute;
+  left: 15%;
+  bottom: 16%;
+
+  border-radius: 25px 25px 5px 5px;
+
+  background: rgba(237,233,222,.75);
+
+  box-shadow:
+    20px 25px 35px rgba(0,0,0,.12);
+}
+
+.room-table {
+  width: 150px;
+  height: 55px;
+
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+
+  border-radius: 50%;
+
+  background: #605b52;
+}
+
+.room-art {
+  width: 120px;
+  height: 150px;
+
+  position: absolute;
+  left: 10%;
+  top: 20%;
+
+  border: 8px solid rgba(58,56,51,.7);
+
+  background: rgba(235,228,211,.5);
+}
+
+.nova-project-visual > span {
+  position: absolute;
+  left: 25px;
+  bottom: 20px;
+
+  color: rgba(255,255,255,.65);
+
+  font-size: 12px;
+}
+
+.nova-project-information {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nova-project-information > span {
+  color: #97958e;
+
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.nova-project-information h3 {
+  margin: 20px 0 50px;
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  font-weight: 400;
+
+  line-height: .9;
+}
+
+.nova-project-information > div {
+  padding: 15px 0;
+
+  border-top: 1px solid rgba(255,255,255,.13);
+}
+
+.nova-project-information p {
+  color: #74736e;
+
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+
+.nova-project-information strong {
+  display: block;
+
+  margin-top: 5px;
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.nova-project-information button {
+  width: fit-content;
+
+  margin-top: 35px;
+  padding: 0 0 7px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 0;
+  border-bottom: 1px solid #b2b0a8;
+
+  color: #e9e6df;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+
+/* BEFORE AFTER */
+
+.nova-transform {
+  width: min(92%, 1400px);
+
+  margin: auto;
+
+  padding: 150px 0;
+}
+
+.nova-transform-heading {
+  max-width: 800px;
+
+  margin-bottom: 60px;
+}
+
+.nova-transform-heading > span {
+  color: #858177;
+
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.nova-transform-heading h2 {
+  margin-top: 20px;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 400;
+
+  line-height: .9;
+  letter-spacing: -7px;
+}
+
+.nova-transform-heading h2 em {
+  color: #969187;
+
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.nova-transform-heading p {
+  max-width: 480px;
+
+  margin-top: 25px;
+
+  color: #706d65;
+
+  line-height: 1.7;
+}
+
+.comparison-container {
+  height: 650px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background: #c8c3b8;
+}
+
+.comparison-after,
+.comparison-before {
+  height: 100%;
+
+  position: absolute;
+  top: 0;
+
+  overflow: hidden;
+}
+
+.comparison-after {
+  width: 100%;
+
+  left: 0;
+
+  background: #c5beb1;
+}
+
+.comparison-before {
+  left: 0;
+
+  background: #aaa7a0;
+
+  border-right: 1px solid white;
+}
+
+.comparison-after > span,
+.comparison-before > span {
+  position: absolute;
+  top: 20px;
+
+  padding: 7px 10px;
+
+  color: white;
+  background: rgba(0,0,0,.5);
+
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.comparison-after > span {
+  right: 20px;
+}
+
+.comparison-before > span {
+  left: 20px;
+}
+
+.after-room,
+.before-room {
+  width: 100vw;
+  max-width: 1400px;
+  height: 100%;
+
+  position: relative;
+}
+
+.after-room {
+  background:
+    linear-gradient(
+      140deg,
+      #dad4c7,
+      #aaa395
+    );
+}
+
+.after-window {
+  width: 320px;
+  height: 400px;
+
+  position: absolute;
+  right: 12%;
+  top: 10%;
+
+  border: 12px solid #383936;
+
+  background:
+    linear-gradient(
+      145deg,
+      #c4ceca,
+      #85908d
+    );
+}
+
+.after-sofa {
+  width: 430px;
+  height: 150px;
+
+  position: absolute;
+  left: 15%;
+  bottom: 15%;
+
+  border-radius: 30px 30px 5px 5px;
+
+  background: #e7e1d5;
+
+  box-shadow:
+    25px 25px 45px rgba(0,0,0,.15);
+}
+
+.after-table {
+  width: 170px;
+  height: 60px;
+
+  position: absolute;
+  left: 48%;
+  bottom: 11%;
+
+  border-radius: 50%;
+
+  background: #544f47;
+}
+
+.after-light {
+  width: 3px;
+  height: 280px;
+
+  position: absolute;
+  left: 48%;
+  top: 0;
+
+  background: #3e3c38;
+}
+
+.after-light::after {
+  content: "";
+
+  width: 80px;
+  height: 35px;
+
+  position: absolute;
+  left: -39px;
+  bottom: -20px;
+
+  border-radius: 50%;
+
+  background: #3e3c38;
+}
+
+.before-room {
+  background:
+    linear-gradient(
+      145deg,
+      #aaa9a5,
+      #898984
+    );
+}
+
+.before-window {
+  width: 280px;
+  height: 350px;
+
+  position: absolute;
+  right: 15%;
+  top: 12%;
+
+  border: 10px solid #696965;
+
+  background: #bcc1bd;
+}
+
+.before-box {
+  position: absolute;
+
+  background: #797873;
+}
+
+.box-one {
+  width: 330px;
+  height: 130px;
+
+  left: 18%;
+  bottom: 12%;
+}
+
+.box-two {
+  width: 160px;
+  height: 190px;
+
+  left: 48%;
+  bottom: 12%;
+}
+
+.comparison-line {
+  width: 1px;
+  height: 100%;
+
+  position: absolute;
+  top: 0;
+  z-index: 4;
+
+  pointer-events: none;
+
+  background: white;
+}
+
+.comparison-line > div {
+  width: 50px;
+  height: 50px;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  display: grid;
+  place-items: center;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  color: #1d1d1b;
+  background: white;
+
+  box-shadow:
+    0 5px 20px rgba(0,0,0,.15);
+}
+
+.comparison-slider {
+  width: 100%;
+  height: 100%;
+
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  opacity: 0;
+
+  cursor: ew-resize;
+}
+
+
+/* CTA */
+
+.nova-cta {
+  min-height: 650px;
+
+  padding: 100px 5%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: #ebe8e1;
+  background: #252522;
+
+  text-align: center;
+}
+
+.nova-cta > span {
+  color: #8c8b84;
+
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.nova-cta h2 {
+  margin-top: 20px;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: clamp(5rem, 10vw, 10rem);
+  font-weight: 400;
+
+  line-height: .85;
+  letter-spacing: -9px;
+}
+
+.nova-cta h2 em {
+  display: block;
+
+  color: #a29e93;
+
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.nova-cta button {
+  margin-top: 45px;
+  padding: 14px 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 1px solid #77756e;
+
+  color: #eeeae2;
+  background: transparent;
+
+  cursor: pointer;
+
+  transition: .3s ease;
+}
+
+.nova-cta button:hover {
+  color: #252522;
+  background: #eeeae2;
+}
+
+
+/* FOOTER */
+
+.nova-footer {
+  min-height: 300px;
+
+  padding: 70px 5%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: #282825;
+  background: #c9c5bb;
+
+  text-align: center;
+}
+
+.nova-footer-logo {
+  font-size: clamp(3.5rem, 9vw, 9rem);
+  font-weight: 700;
+
+  letter-spacing: -5px;
+}
+
+.nova-footer-logo span {
+  color: #77746b;
+
+  font-weight: 300;
+}
+
+.nova-footer p {
+  margin-top: 25px;
+
+  color: #6e6b63;
+
+  font-size: 10px;
+}
+
+.nova-footer small {
+  margin-top: 25px;
+
+  color: #89867d;
+
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+
+
+/* NOVA MODAL */
+
+.nova-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+
+  padding: 20px;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(24,24,22,.75);
+
+  backdrop-filter: blur(7px);
+}
+
+.nova-modal {
+  width: min(100%, 620px);
+  max-height: 92vh;
+
+  padding: 48px;
+
+  position: relative;
+
+  overflow-y: auto;
+
+  color: #242421;
+  background: #e8e5de;
+}
+
+.nova-modal-close {
+  width: 42px;
+  height: 42px;
+
+  position: absolute;
+  top: 20px;
+  right: 20px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #a9a69e;
+
+  color: #252522;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.nova-modal > span {
+  color: #858178;
+
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.nova-modal > h2 {
+  margin-top: 15px;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 48px;
+  font-weight: 400;
+
+  line-height: .95;
+  letter-spacing: -3px;
+}
+
+.nova-modal > h2 em {
+  color: #8c887e;
+
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.nova-modal > p {
+  max-width: 460px;
+
+  margin-top: 17px;
+
+  color: #737168;
+
+  font-size: 11px;
+
+  line-height: 1.7;
+}
+
+.nova-form {
+  margin-top: 30px;
+
+  display: grid;
+
+  gap: 17px;
+}
+
+.nova-form label {
+  color: #56554f;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 1px;
+}
+
+.nova-form input,
+.nova-form select,
+.nova-form textarea {
+  width: 100%;
+
+  margin-top: 7px;
+  padding: 13px;
+
+  border: 1px solid #b7b3aa;
+
+  outline: none;
+
+  color: #282825;
+  background: #f0ede7;
+}
+
+.nova-form textarea {
+  resize: vertical;
+}
+
+.nova-form > button {
+  padding: 15px 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border: 0;
+
+  color: white;
+  background: #252522;
+
+  cursor: pointer;
+}
+
+.nova-success {
+  min-height: 430px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.nova-success > div {
+  width: 65px;
+  height: 65px;
+
+  display: grid;
+  place-items: center;
+
+  color: white;
+  background: #252522;
+}
+
+.nova-success > span {
+  margin-top: 25px;
+
+  color: #868279;
+
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.nova-success h2 {
+  max-width: 430px;
+
+  margin-top: 15px;
+
+  font-family: Georgia, serif;
+
+  font-size: 37px;
+  font-weight: 400;
+}
+
+.nova-success p {
+  max-width: 390px;
+
+  margin-top: 15px;
+
+  color: #747169;
+
+  font-size: 11px;
+
+  line-height: 1.7;
+}
+
+.nova-success button {
+  margin-top: 25px;
+  padding: 13px 20px;
+
+  border: 0;
+
+  color: white;
+  background: #252522;
+
+  cursor: pointer;
+}
+
+
+/* NOVA RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .nova-navlinks,
+  .nova-contact-nav {
+    display: none;
+  }
+
+  .nova-navbar {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .nova-mobile-button {
+    display: block;
+  }
+
+  .nova-mobile-menu {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    padding: 25px;
+
+    background: #ddd9d0;
+
+    box-shadow:
+      0 20px 50px rgba(0,0,0,.13);
+  }
+
+  .nova-mobile-menu a {
+    color: #292926;
+  }
+
+  .nova-mobile-menu button {
+    padding: 12px;
+
+    border: 0;
+
+    color: white;
+    background: #252522;
+  }
+
+  .nova-hero-top h1 {
+    letter-spacing: -7px;
+  }
+
+  .nova-hero-architecture {
+    height: 500px;
+  }
+
+  .nova-philosophy {
+    grid-template-columns: 1fr;
+  }
+
+  .nova-featured-project {
+    grid-template-columns: 1fr;
+  }
+
+  .nova-project-visual {
+    height: 500px;
+  }
+
+  .comparison-container {
+    height: 500px;
+  }
+}
+
+@media (max-width: 550px) {
+
+  .nova-hero {
+    padding-top: 70px;
+  }
+
+  .nova-hero-top h1 {
+    font-size: 5rem;
+
+    letter-spacing: -5px;
+  }
+
+  .nova-hero-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nova-hero-architecture {
+    height: 400px;
+  }
+
+  .architecture-chair {
+    transform: scale(.7);
+
+    left: 20%;
+  }
+
+  .nova-philosophy {
+    padding: 100px 0;
+  }
+
+  .nova-philosophy h2,
+  .nova-transform-heading h2 {
+    font-size: 4.2rem;
+
+    letter-spacing: -4px;
+  }
+
+  .nova-projects-section {
+    padding-top: 90px;
+  }
+
+  .nova-project-heading {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 25px;
+  }
+
+  .nova-project-visual {
+    height: 400px;
+  }
+
+  .room-sofa {
+    width: 55%;
+  }
+
+  .comparison-container {
+    height: 400px;
+  }
+
+  .nova-cta h2 {
+    font-size: 5rem;
+
+    letter-spacing: -5px;
+  }
+
+  .nova-modal {
+    padding: 38px 22px;
+  }
+}
+

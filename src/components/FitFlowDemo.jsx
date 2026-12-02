@@ -18,6 +18,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import "../styles/demos/fitflow.css";
 
 const workouts = [
   {
@@ -26,7 +27,7 @@ const workouts = [
     category: "Strength",
     duration: "35 min",
     level: "Beginner",
-    calories: "280 kcal",
+    calories: "280 kcal (est.)",
     icon: <Dumbbell />,
     className: "fit-workout-one",
   },
@@ -36,7 +37,7 @@ const workouts = [
     category: "HIIT",
     duration: "25 min",
     level: "Intermediate",
-    calories: "340 kcal",
+    calories: "340 kcal (est.)",
     icon: <Flame />,
     className: "fit-workout-two",
   },
@@ -46,7 +47,7 @@ const workouts = [
     category: "Strength",
     duration: "20 min",
     level: "Beginner",
-    calories: "180 kcal",
+    calories: "180 kcal (est.)",
     icon: <Target />,
     className: "fit-workout-three",
   },
@@ -56,7 +57,7 @@ const workouts = [
     category: "Cardio",
     duration: "40 min",
     level: "Intermediate",
-    calories: "420 kcal",
+    calories: "420 kcal (est.)",
     icon: <HeartPulse />,
     className: "fit-workout-four",
   },
@@ -66,7 +67,7 @@ const workouts = [
     category: "HIIT",
     duration: "45 min",
     level: "Advanced",
-    calories: "510 kcal",
+    calories: "510 kcal (est.)",
     icon: <Zap />,
     className: "fit-workout-five",
   },
@@ -76,7 +77,7 @@ const workouts = [
     category: "Cardio",
     duration: "30 min",
     level: "Beginner",
-    calories: "310 kcal",
+    calories: "310 kcal (est.)",
     icon: <Activity />,
     className: "fit-workout-six",
   },
@@ -102,23 +103,31 @@ const trainers = [
   },
 ];
 
+const weeklyDemoBars = [
+  { day: "M", label: "Monday · Power Start (35m)", height: 45 },
+  { day: "T", label: "Tuesday · HIIT Burn (25m)", height: 72 },
+  { day: "W", label: "Wednesday · Core Control (20m)", height: 55 },
+  { day: "T", label: "Thursday · Pulse Run (40m)", height: 88 },
+  { day: "F", label: "Friday · Endurance Flow (30m)", height: 65 },
+  { day: "S", label: "Saturday · Athlete Mode (45m)", height: 92 },
+  { day: "S", label: "Sunday · Active Mobility (25m)", height: 60 },
+];
+
 function FitFlowDemo({ onBack }) {
   const [category, setCategory] = useState("All");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [selectedWorkout, setSelectedWorkout] = useState(null);
   const [membershipOpen, setMembershipOpen] = useState(false);
   const [joined, setJoined] = useState(false);
+  const [activeDayIdx, setActiveDayIdx] = useState(5);
 
   const filteredWorkouts =
     category === "All"
       ? workouts
-      : workouts.filter(
-          (workout) => workout.category === category
-        );
+      : workouts.filter((workout) => workout.category === category);
 
   function closeMembership() {
     setMembershipOpen(false);
-
     setTimeout(() => {
       setJoined(false);
     }, 300);
@@ -135,15 +144,12 @@ function FitFlowDemo({ onBack }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
     >
-      {/* BACK */}
-
       <button className="fitflow-back" onClick={onBack}>
         <ArrowLeft size={17} />
         Back to Shwara VWeb
       </button>
 
       {/* NAVBAR */}
-
       <nav className="fitflow-navbar">
         <a href="#fit-home" className="fitflow-logo">
           FIT<span>FLOW</span>
@@ -173,27 +179,15 @@ function FitFlowDemo({ onBack }) {
 
         {mobileMenu && (
           <div className="fitflow-mobile-menu">
-            <a
-              href="#fit-workouts"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#fit-workouts" onClick={() => setMobileMenu(false)}>
               Workouts
             </a>
-
-            <a
-              href="#fit-progress"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#fit-progress" onClick={() => setMobileMenu(false)}>
               Progress
             </a>
-
-            <a
-              href="#fit-trainers"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#fit-trainers" onClick={() => setMobileMenu(false)}>
               Trainers
             </a>
-
             <button
               onClick={() => {
                 setMobileMenu(false);
@@ -207,7 +201,6 @@ function FitFlowDemo({ onBack }) {
       </nav>
 
       {/* HERO */}
-
       <section className="fitflow-hero" id="fit-home">
         <motion.div
           className="fitflow-hero-copy"
@@ -227,8 +220,8 @@ function FitFlowDemo({ onBack }) {
           </h1>
 
           <p>
-            Guided workouts, meaningful progress and training
-            experiences designed to keep you moving.
+            Guided workouts, meaningful progress and training experiences
+            designed to keep you moving.
           </p>
 
           <div className="fitflow-hero-actions">
@@ -237,9 +230,7 @@ function FitFlowDemo({ onBack }) {
               <ArrowRight size={17} />
             </a>
 
-            <button
-              onClick={() => setMembershipOpen(true)}
-            >
+            <button onClick={() => setMembershipOpen(true)}>
               Start Training
             </button>
           </div>
@@ -247,12 +238,12 @@ function FitFlowDemo({ onBack }) {
           <div className="fitflow-hero-stats">
             <div>
               <strong>40+</strong>
-              <span>WORKOUTS</span>
+              <span>DEMO WORKOUTS</span>
             </div>
 
             <div>
               <strong>12</strong>
-              <span>PROGRAMS</span>
+              <span>SAMPLE PROGRAMS</span>
             </div>
 
             <div>
@@ -263,7 +254,6 @@ function FitFlowDemo({ onBack }) {
         </motion.div>
 
         {/* HERO VISUAL */}
-
         <motion.div
           className="fitflow-hero-visual"
           initial={{ opacity: 0, x: 70 }}
@@ -272,7 +262,7 @@ function FitFlowDemo({ onBack }) {
         >
           <div className="fitflow-hero-card">
             <div className="fit-card-top">
-              <span>TODAY'S SESSION</span>
+              <span>TODAY&apos;S SESSION (DEMO)</span>
               <Activity size={20} />
             </div>
 
@@ -292,9 +282,7 @@ function FitFlowDemo({ onBack }) {
               </div>
 
               <button
-                onClick={() =>
-                  setSelectedWorkout(workouts[0])
-                }
+                onClick={() => setSelectedWorkout(workouts[0])}
                 aria-label="Open workout"
               >
                 <Play size={18} fill="currentColor" />
@@ -305,41 +293,30 @@ function FitFlowDemo({ onBack }) {
           <motion.div
             className="fit-floating-card fit-calorie-card"
             animate={{ y: [0, -12, 0] }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           >
             <Flame size={20} />
-
             <div>
               <strong>486</strong>
-              <span>CALORIES</span>
+              <span>DEMO KCAL</span>
             </div>
           </motion.div>
 
           <motion.div
             className="fit-floating-card fit-streak-card"
             animate={{ y: [0, 10, 0] }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
           >
             <Trophy size={20} />
-
             <div>
               <strong>7 Days</strong>
-              <span>ACTIVE STREAK</span>
+              <span>SAMPLE STREAK</span>
             </div>
           </motion.div>
         </motion.div>
       </section>
 
       {/* STRIP */}
-
       <div className="fitflow-strip">
         <div>
           <span>STRENGTH</span>
@@ -357,23 +334,16 @@ function FitFlowDemo({ onBack }) {
       </div>
 
       {/* WORKOUTS */}
-
-      <section
-        className="fitflow-workouts"
-        id="fit-workouts"
-      >
+      <section className="fitflow-workouts" id="fit-workouts">
         <div className="fitflow-section-heading">
           <div>
             <span>01 / FIND YOUR FLOW</span>
-
-            <h2>
-              Train your way.
-            </h2>
+            <h2>Train your way.</h2>
           </div>
 
           <p>
-            Choose a workout style and explore training
-            sessions designed for different goals and levels.
+            Choose a workout style and explore training sessions designed for
+            different goals and levels.
           </p>
         </div>
 
@@ -381,9 +351,7 @@ function FitFlowDemo({ onBack }) {
           {categories.map((item) => (
             <button
               key={item}
-              className={
-                category === item ? "active" : ""
-              }
+              className={category === item ? "active" : ""}
               onClick={() => setCategory(item)}
             >
               {item}
@@ -391,49 +359,28 @@ function FitFlowDemo({ onBack }) {
           ))}
         </div>
 
-        <motion.div
-          layout
-          className="fitflow-workout-grid"
-        >
+        <motion.div layout className="fitflow-workout-grid">
           <AnimatePresence mode="popLayout">
             {filteredWorkouts.map((workout) => (
               <motion.article
                 layout
                 key={workout.id}
                 className="fitflow-workout-card"
-                initial={{
-                  opacity: 0,
-                  scale: 0.95,
-                }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                }}
-                exit={{
-                  opacity: 0,
-                  scale: 0.95,
-                }}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
                 whileHover={{ y: -8 }}
               >
-                <div
-                  className={`fit-workout-art ${workout.className}`}
-                >
+                <div className={`fit-workout-art ${workout.className}`}>
                   <span>{workout.category}</span>
 
-                  <div className="workout-icon">
-                    {workout.icon}
-                  </div>
+                  <div className="workout-icon">{workout.icon}</div>
 
                   <button
-                    onClick={() =>
-                      setSelectedWorkout(workout)
-                    }
+                    onClick={() => setSelectedWorkout(workout)}
                     aria-label={`Open ${workout.title}`}
                   >
-                    <Play
-                      size={18}
-                      fill="currentColor"
-                    />
+                    <Play size={18} fill="currentColor" />
                   </button>
                 </div>
 
@@ -456,18 +403,14 @@ function FitFlowDemo({ onBack }) {
       </section>
 
       {/* PROGRESS */}
-
-      <section
-        className="fitflow-progress"
-        id="fit-progress"
-      >
+      <section className="fitflow-progress" id="fit-progress">
         <motion.div
           className="fitflow-progress-copy"
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
         >
-          <span>02 / SEE YOUR PROGRESS</span>
+          <span>02 / SEE YOUR PROGRESS (SAMPLE DEMO DATA)</span>
 
           <h2>
             Small wins.
@@ -475,14 +418,12 @@ function FitFlowDemo({ onBack }) {
           </h2>
 
           <p>
-            A simple training dashboard helps members
-            understand consistency, activity and progress
-            at a glance.
+            A simple training dashboard helps members understand consistency,
+            activity and progress at a glance. All figures shown here are sample
+            demonstration data.
           </p>
 
-          <button
-            onClick={() => setMembershipOpen(true)}
-          >
+          <button onClick={() => setMembershipOpen(true)}>
             Start your journey
             <ArrowRight size={17} />
           </button>
@@ -496,8 +437,8 @@ function FitFlowDemo({ onBack }) {
         >
           <div className="dashboard-header">
             <div>
-              <small>WELCOME BACK</small>
-              <h3>Your week</h3>
+              <small>SAMPLE DEMO DATA · YOUR WEEK</small>
+              <h3>{weeklyDemoBars[activeDayIdx].label}</h3>
             </div>
 
             <BarChart3 />
@@ -507,60 +448,49 @@ function FitFlowDemo({ onBack }) {
             <div>
               <Flame />
               <strong>2,840</strong>
-              <span>CALORIES</span>
+              <span>DEMO KCAL</span>
             </div>
 
             <div>
               <Clock />
               <strong>4h 35m</strong>
-              <span>TRAINING</span>
+              <span>SAMPLE TIME</span>
             </div>
 
             <div>
               <Trophy />
               <strong>7</strong>
-              <span>WORKOUTS</span>
+              <span>SESSIONS</span>
             </div>
           </div>
 
           <div className="weekly-chart">
-            {[45, 72, 55, 88, 65, 92, 60].map(
-              (height, index) => (
-                <div key={index}>
-                  <motion.span
-                    initial={{ height: 0 }}
-                    whileInView={{
-                      height: `${height}%`,
-                    }}
-                    viewport={{ once: true }}
-                    transition={{
-                      delay: index * 0.08,
-                      duration: 0.6,
-                    }}
-                  ></motion.span>
-
-                  <small>
-                    {
-                      [
-                        "M",
-                        "T",
-                        "W",
-                        "T",
-                        "F",
-                        "S",
-                        "S",
-                      ][index]
-                    }
-                  </small>
-                </div>
-              )
-            )}
+            {weeklyDemoBars.map((bar, index) => (
+              <div
+                key={index}
+                onClick={() => setActiveDayIdx(index)}
+                style={{ cursor: "pointer" }}
+                title={bar.label}
+              >
+                <motion.span
+                  initial={{ height: 0 }}
+                  whileInView={{ height: `${bar.height}%` }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.08, duration: 0.6 }}
+                  style={{
+                    background:
+                      activeDayIdx === index ? "#b9ff38" : undefined,
+                  }}
+                ></motion.span>
+                <small>{bar.day}</small>
+              </div>
+            ))}
           </div>
 
           <div className="dashboard-goal">
             <div>
               <Target />
-              <span>Weekly goal</span>
+              <span>Sample weekly goal</span>
             </div>
 
             <strong>78%</strong>
@@ -578,14 +508,9 @@ function FitFlowDemo({ onBack }) {
       </section>
 
       {/* TRAINERS */}
-
-      <section
-        className="fitflow-trainers"
-        id="fit-trainers"
-      >
+      <section className="fitflow-trainers" id="fit-trainers">
         <div className="fitflow-trainer-heading">
           <span>03 / YOUR TEAM</span>
-
           <h2>
             Train with
             <em> people who care.</em>
@@ -598,14 +523,9 @@ function FitFlowDemo({ onBack }) {
               className="trainer-card"
               key={trainer.name}
               initial={{ opacity: 0, y: 40 }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{
-                delay: index * 0.12,
-              }}
+              transition={{ delay: index * 0.12 }}
             >
               <div className="trainer-portrait">
                 <UserRound size={70} />
@@ -613,9 +533,7 @@ function FitFlowDemo({ onBack }) {
               </div>
 
               <span>COACH 0{index + 1}</span>
-
               <h3>{trainer.name}</h3>
-
               <p>{trainer.specialty}</p>
             </motion.article>
           ))}
@@ -623,28 +541,20 @@ function FitFlowDemo({ onBack }) {
       </section>
 
       {/* CTA */}
-
       <section className="fitflow-cta">
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
-          whileInView={{
-            opacity: 1,
-            scale: 1,
-          }}
+          whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
         >
           <Zap size={38} />
-
           <span>YOUR NEXT SESSION STARTS HERE</span>
-
           <h2>
             Ready to find
             <em> your flow?</em>
           </h2>
 
-          <button
-            onClick={() => setMembershipOpen(true)}
-          >
+          <button onClick={() => setMembershipOpen(true)}>
             Join FitFlow
             <ArrowRight size={18} />
           </button>
@@ -652,22 +562,16 @@ function FitFlowDemo({ onBack }) {
       </section>
 
       {/* FOOTER */}
-
       <footer className="fitflow-footer">
         <div className="fitflow-footer-logo">
           FIT<span>FLOW</span>
         </div>
 
-        <p>
-          Self-initiated fitness platform concept created by
-          Shwara VWeb.
-        </p>
-
+        <p>Self-initiated fitness platform concept created by Shwara VWeb.</p>
         <small>© 2026 FITFLOW CONCEPT</small>
       </footer>
 
       {/* WORKOUT MODAL */}
-
       <AnimatePresence>
         {selectedWorkout && (
           <motion.div
@@ -678,20 +582,9 @@ function FitFlowDemo({ onBack }) {
           >
             <motion.div
               className="workout-modal"
-              initial={{
-                opacity: 0,
-                scale: 0.92,
-                y: 40,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                y: 0,
-              }}
-              exit={{
-                opacity: 0,
-                scale: 0.95,
-              }}
+              initial={{ opacity: 0, scale: 0.92, y: 40 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95 }}
             >
               <button
                 className="fit-modal-close"
@@ -700,57 +593,39 @@ function FitFlowDemo({ onBack }) {
                 <X />
               </button>
 
-              <div
-                className={`workout-modal-art ${selectedWorkout.className}`}
-              >
+              <div className={`workout-modal-art ${selectedWorkout.className}`}>
                 {selectedWorkout.icon}
-
                 <div className="modal-play">
-                  <Play
-                    size={30}
-                    fill="currentColor"
-                  />
+                  <Play size={30} fill="currentColor" />
                 </div>
               </div>
 
-              <span>
-                {selectedWorkout.category}
-              </span>
-
-              <h2>
-                {selectedWorkout.title}
-              </h2>
+              <span>{selectedWorkout.category}</span>
+              <h2>{selectedWorkout.title}</h2>
 
               <div className="workout-modal-details">
                 <div>
                   <Clock />
-                  <strong>
-                    {selectedWorkout.duration}
-                  </strong>
+                  <strong>{selectedWorkout.duration}</strong>
                   <span>DURATION</span>
                 </div>
 
                 <div>
                   <Activity />
-                  <strong>
-                    {selectedWorkout.level}
-                  </strong>
+                  <strong>{selectedWorkout.level}</strong>
                   <span>LEVEL</span>
                 </div>
 
                 <div>
                   <Flame />
-                  <strong>
-                    {selectedWorkout.calories}
-                  </strong>
-                  <span>ESTIMATE</span>
+                  <strong>{selectedWorkout.calories}</strong>
+                  <span>DEMO ESTIMATE</span>
                 </div>
               </div>
 
               <p>
-                This is an interactive concept workout.
-                A real fitness platform could connect this
-                experience to video lessons, member progress
+                This is an interactive concept workout. A real fitness platform
+                could connect this experience to video lessons, member progress
                 and personalised training plans.
               </p>
 
@@ -770,7 +645,6 @@ function FitFlowDemo({ onBack }) {
       </AnimatePresence>
 
       {/* MEMBERSHIP MODAL */}
-
       <AnimatePresence>
         {membershipOpen && (
           <motion.div
@@ -781,40 +655,24 @@ function FitFlowDemo({ onBack }) {
           >
             <motion.div
               className="fit-membership-modal"
-              initial={{
-                opacity: 0,
-                y: 50,
-                scale: 0.95,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 30,
-              }}
+              initial={{ opacity: 0, y: 50, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 30 }}
             >
-              <button
-                className="fit-modal-close"
-                onClick={closeMembership}
-              >
+              <button className="fit-modal-close" onClick={closeMembership}>
                 <X />
               </button>
 
               {!joined ? (
                 <>
                   <span>START YOUR JOURNEY</span>
-
                   <h2>
                     Become a
                     <em> FitFlow member.</em>
                   </h2>
-
                   <p>
-                    Demo membership flow only. No account
-                    or payment will actually be created.
+                    Demo membership flow only. No account or payment will
+                    actually be created.
                   </p>
 
                   <form
@@ -823,11 +681,7 @@ function FitFlowDemo({ onBack }) {
                   >
                     <label>
                       Name
-                      <input
-                        type="text"
-                        placeholder="Your name"
-                        required
-                      />
+                      <input type="text" placeholder="Your name" required />
                     </label>
 
                     <label>
@@ -841,27 +695,14 @@ function FitFlowDemo({ onBack }) {
 
                     <label>
                       Main goal
-
                       <select defaultValue="">
                         <option value="" disabled>
                           Choose your goal
                         </option>
-
-                        <option>
-                          Build Strength
-                        </option>
-
-                        <option>
-                          Improve Fitness
-                        </option>
-
-                        <option>
-                          Increase Endurance
-                        </option>
-
-                        <option>
-                          Stay Active
-                        </option>
+                        <option>Build Strength</option>
+                        <option>Improve Fitness</option>
+                        <option>Increase Endurance</option>
+                        <option>Stay Active</option>
                       </select>
                     </label>
 
@@ -874,34 +715,19 @@ function FitFlowDemo({ onBack }) {
               ) : (
                 <motion.div
                   className="fit-join-success"
-                  initial={{
-                    opacity: 0,
-                    scale: 0.9,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
                 >
                   <div>
                     <Check size={32} />
                   </div>
-
                   <span>DEMO COMPLETE</span>
-
-                  <h2>
-                    You're ready to move.
-                  </h2>
-
+                  <h2>You&apos;re ready to move.</h2>
                   <p>
-                    This demonstrates the membership
-                    onboarding experience. No real account
-                    has been created.
+                    This demonstrates the membership onboarding experience. No
+                    real account has been created.
                   </p>
-
-                  <button onClick={closeMembership}>
-                    Continue Exploring
-                  </button>
+                  <button onClick={closeMembership}>Continue Exploring</button>
                 </motion.div>
               )}
             </motion.div>

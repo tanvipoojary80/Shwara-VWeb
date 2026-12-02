@@ -1,0 +1,83 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Check administrator access
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.admin == true;
+    }
+
+    // Validate allowed service names
+    function isValidService(serviceName) {
+      return serviceName in [
+        'Website Development',
+        'E-commerce Development',
+        'Real Estate Websites',
+        'Custom Web Applications',
+        'Mobile App Development',
+        'UI/UX Design',
+        'Payment Gateway Integration',
+        'Domain & Hosting Setup'
+      ];
+    }
+
+    // Validate client review submissions
+    function isValidReviewCreate() {
+      let data = request.resource.data;
+
+      return data.keys().hasOnly([
+          'clientName',
+          'companyName',
+          'service',
+          'rating',
+          'review',
+          'createdAt',
+          'status'
+        ])
+        && data.status == 'pending'
+        && data.clientName is string
+        && data.clientName.size() >= 2
+        && data.clientName.size() <= 80
+        && data.companyName is string
+        && data.companyName.size() <= 100
+        && data['service'] is string
+        && isValidService(data['service'])
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.review is string
+        && data.review.size() >= 10
+        && data.review.size() <= 1200
+        && data.createdAt == request.time;
+    }
+
+    match /reviews/{reviewId} {
+
+      // Visitors can only read approved reviews
+      // Administrators can read all reviews
+      allow read: if resource.data.status == 'approved'
+        || isAdmin();
+
+      // Clients can submit pending reviews
+      allow create: if isValidReviewCreate();
+
+      // Only administrators can update reviews
+      allow update: if isAdmin()
+        && request.resource.data.status in [
+          'pending',
+          'approved',
+          'rejected'
+        ];
+
+      // Only administrators can delete reviews
+      allow delete: if isAdmin();
+    }
+
+    // Deny access to all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

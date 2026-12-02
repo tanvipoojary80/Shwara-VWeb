@@ -1,185 +1,149 @@
 import { motion } from "motion/react";
+import { ArrowUpRight, Heart, Sparkles } from "lucide-react";
 import {
-  ArrowUpRight,
-  Heart,
-  Sparkles,
-} from "lucide-react";
+  PROTECTED_ABOUT,
+  PROTECTED_APPROACH,
+  PROTECTED_NAME_STORY,
+} from "../data/portfolioData";
+import MagneticButton from "./MagneticButton";
 
 function About() {
   return (
-    <section className="about-section" id="about">
-      <div className="about-container">
-
-        {/* =========================
-            HEADING
-        ========================= */}
-
+    <section className="svw-about" id="about">
+      <div className="svw-container">
+        {/* Heading */}
         <motion.div
-          className="about-heading"
+          className="svw-section-header svw-section-header--light"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65 }}
         >
-          <span className="section-label">
-            ABOUT SHWARA VWEB
+          <span className="svw-eyebrow svw-eyebrow--burgundy">
+            {PROTECTED_ABOUT.eyebrow}
           </span>
-
           <h2>
-            Built from curiosity.
+            {PROTECTED_ABOUT.headingLine1}
             <br />
-            <span>Designed with purpose.</span>
+            <em>{PROTECTED_ABOUT.headingLine2}</em>
           </h2>
         </motion.div>
 
-        {/* =========================
-            PHOTO + MY STORY
-        ========================= */}
-
-        <div className="about-main-grid">
-
-          {/* FOUNDER PHOTO */}
-
+        {/* Asymmetric Editorial Photo + Original Story */}
+        <div className="svw-about-grid">
           <motion.div
-            className="about-founder"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            className="svw-founder-col"
+            initial={{ opacity: 0, clipPath: "inset(12% 0 0 0)" }}
+            whileInView={{ opacity: 1, clipPath: "inset(0% 0 0 0)" }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="about-photo-wrapper">
-
-              <div className="about-photo-glow"></div>
-
+            <div className="svw-founder-frame">
+              <div className="svw-founder-gold-border" aria-hidden="true" />
               <img
-                src="/tanvi-profile.jpeg"
-                alt="Tanvi C P, founder of Shwara VWeb"
-                className="about-photo"
+                src={PROTECTED_ABOUT.founderImage}
+                alt={PROTECTED_ABOUT.founderImageAlt}
+                className="svw-founder-photo"
+                loading="lazy"
               />
-
-              <div className="about-photo-badge">
+              <div className="svw-founder-scrim" aria-hidden="true" />
+              <div className="svw-founder-badge">
                 <span>FOUNDER</span>
-
-                <strong>Tanvi C P</strong>
-
-                <small>
-                  Designer · Developer
-                </small>
+                <strong>{PROTECTED_ABOUT.founderName}</strong>
+                <small>{PROTECTED_ABOUT.founderRole}</small>
               </div>
-
             </div>
           </motion.div>
 
-          {/* MY STORY */}
-
           <motion.div
-            className="about-story"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            className="svw-story-col"
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            <div className="about-icon">
-              <Sparkles size={22} />
+            <div className="svw-story-mark" aria-hidden="true">
+              <Sparkles size={18} />
             </div>
 
-            <p className="about-intro">
-              Hi, I&apos;m <strong>Tanvi C P</strong> — the
+            <p className="svw-story-lead">
+              Hi, I&apos;m <strong>{PROTECTED_ABOUT.founderName}</strong> — the
               founder, designer and developer behind Shwara VWeb.
             </p>
 
-            <p>
-              I started Shwara VWeb from a simple thought: I wanted
-              to use my time to build something meaningful while
-              learning, experimenting and growing through web design
-              and development.
-            </p>
-
-            <p>
-              I love creating websites and web applications that
-              feel modern, interactive and enjoyable to use. For me,
-              thoughtful motion, clean design and small interactive
-              details can turn a simple website into a memorable
-              digital experience.
-            </p>
-
-            <p>
-              I&apos;m open to exploring ideas across different
-              industries and styles. Every business has its own
-              personality, so every website should have the freedom
-              to feel different too.
-            </p>
+            {PROTECTED_ABOUT.paragraphs.map((paragraph, idx) => (
+              <p key={idx} className="svw-story-body">
+                {paragraph}
+              </p>
+            ))}
           </motion.div>
-
         </div>
 
-        {/* =========================
-            SHWARA VWEB STORY
-        ========================= */}
-
-        <motion.div
-          className="about-name-card"
-          initial={{ opacity: 0, y: 35 }}
+        {/* Dedicated Editorial Centerpiece: A Name That Carries a Piece of Home */}
+        <motion.article
+          className="svw-name-story-card"
+          initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.75 }}
         >
-          <span className="about-card-number">
-            01
-          </span>
+          <div className="svw-name-story-top">
+            <span className="svw-name-story-num">{PROTECTED_NAME_STORY.number}</span>
+            <span className="svw-name-story-rule" aria-hidden="true" />
+            <Heart size={20} className="svw-name-story-heart" aria-hidden="true" />
+          </div>
 
-          <Heart size={26} />
+          <div className="svw-name-story-grid">
+            <div className="svw-name-story-title-col">
+              <span className="svw-eyebrow svw-eyebrow--burgundy">
+                THE MEANING BEHIND THE NAME
+              </span>
+              <h3>{PROTECTED_NAME_STORY.heading}</h3>
+            </div>
 
-          <h3>
-            A name that carries
-            <br />
-            a piece of home.
-          </h3>
+            <div className="svw-name-story-copy-col">
+              <p>
+                <strong>Shwara</strong> is inspired by Mahalingeshwara, a name
+                of Lord Shiva that holds a special connection to my hometown,
+                Puttur. The name represents my roots and gives the brand a
+                meaning that is deeply personal to me.
+              </p>
 
-          <p>
-            <strong>Shwara</strong> is inspired by Mahalingeshwara,
-            a name of Lord Shiva that holds a special connection to
-            my hometown, Puttur. The name represents my roots and
-            gives the brand a meaning that is deeply personal to me.
-          </p>
+              <div className="svw-name-story-divider" aria-hidden="true" />
 
-          <div className="about-divider"></div>
+              <p>
+                The <strong>V</strong> in <strong>VWeb</strong> represents my
+                mother, <strong>Adv. Veena M.</strong>, making the name even
+                more meaningful to me.
+              </p>
+            </div>
+          </div>
+        </motion.article>
 
-          <p>
-            The <strong>V</strong> in <strong>VWeb</strong>{" "}
-            represents my mother, <strong>Adv. Veena M.</strong>,
-            making the name even more meaningful to me.
-          </p>
-        </motion.div>
-
-        {/* =========================
-            OUR APPROACH
-        ========================= */}
-
+        {/* Our Approach Statement */}
         <motion.div
-          className="about-belief"
-          initial={{ opacity: 0, y: 30 }}
+          className="svw-approach-banner"
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65 }}
         >
-          <span>OUR APPROACH</span>
+          <div>
+            <span className="svw-eyebrow svw-eyebrow--gold">
+              {PROTECTED_APPROACH.eyebrow}
+            </span>
+            <h3>
+              {PROTECTED_APPROACH.line1}
+              <br />
+              <strong>{PROTECTED_APPROACH.line2}</strong>
+            </h3>
+          </div>
 
-          <h3>
-            Your idea doesn&apos;t need to fit into our style.
-            <br />
-
-            <strong>
-              Our creativity should adapt to yours.
-            </strong>
-          </h3>
-
-          <a href="#contact">
-            Let&apos;s create something together
-            <ArrowUpRight size={20} />
-          </a>
+          <MagneticButton as="a" href="#contact" className="svw-btn-primary">
+            {PROTECTED_APPROACH.cta}
+            <ArrowUpRight size={18} />
+          </MagneticButton>
         </motion.div>
-
       </div>
     </section>
   );

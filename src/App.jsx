@@ -1,185 +1,132 @@
-import { useState } from "react";
-import "./App.css";
+import { Suspense, lazy, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import "./styles/portfolio.css";
 
+import CustomCursor from "./components/CustomCursor";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
 import Projects from "./components/Projects";
 import About from "./components/About";
 import Process from "./components/Process";
+import Reviews from "./components/Reviews";
 import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
-import AuraDemo from "./components/AuraDemo";
-import BloomDemo from "./components/BloomDemo";
-import NovaDemo from "./components/NovaDemo";
-import FitFlowDemo from "./components/FitFlowDemo";
-import StayScapeDemo from "./components/StayScapeDemo";
+const AuraDemo = lazy(() => import("./components/AuraDemo"));
+const BloomDemo = lazy(() => import("./components/BloomDemo"));
+const NovaDemo = lazy(() => import("./components/NovaDemo"));
+const FitFlowDemo = lazy(() => import("./components/FitFlowDemo"));
+const StayScapeDemo = lazy(() => import("./components/StayScapeDemo"));
+
+function DemoLoaderFallback() {
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "grid",
+        placeItems: "center",
+        background: "#390B20",
+        color: "#FFF0DF",
+        fontFamily: "var(--font-display)",
+        letterSpacing: "0.14em",
+        fontSize: "13px",
+      }}
+    >
+      LOADING CONCEPT DEMO…
+    </div>
+  );
+}
 
 function App() {
   const [page, setPage] = useState("portfolio");
+  const [enquiryPrefill, setEnquiryPrefill] = useState({
+    service: "",
+    notes: "",
+    version: 0,
+  });
 
-  // =========================
-  // AURA DEMO
-  // =========================
-
-  if (page === "aura") {
-    return (
-      <AuraDemo
-        onBack={() => {
-          setPage("portfolio");
-
-          setTimeout(() => {
-            document
-              .getElementById("work")
-              ?.scrollIntoView({
-                behavior: "smooth",
-              });
-          }, 100);
-        }}
-      />
-    );
+  function returnToPortfolio() {
+    setPage("portfolio");
+    setTimeout(() => {
+      document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
   }
 
-  // =========================
-  // BLOOM & BREW DEMO
-  // =========================
-
-  if (page === "bloom") {
-    return (
-      <BloomDemo
-        onBack={() => {
-          setPage("portfolio");
-
-          setTimeout(() => {
-            document
-              .getElementById("work")
-              ?.scrollIntoView({
-                behavior: "smooth",
-              });
-          }, 100);
-        }}
-      />
-    );
+  function handleOpenProject(project) {
+    window.scrollTo(0, 0);
+    if (project === "AURA") setPage("aura");
+    if (project === "Bloom & Brew") setPage("bloom");
+    if (project === "NOVA SPACE") setPage("nova");
+    if (project === "FitFlow") setPage("fitflow");
+    if (project === "StayScape") setPage("stayscape");
   }
-
-  // =========================
-  // NOVA SPACE DEMO
-  // =========================
-
-  if (page === "nova") {
-    return (
-      <NovaDemo
-        onBack={() => {
-          setPage("portfolio");
-
-          setTimeout(() => {
-            document
-              .getElementById("work")
-              ?.scrollIntoView({
-                behavior: "smooth",
-              });
-          }, 100);
-        }}
-      />
-    );
-  }
-
-  // =========================
-  // FITFLOW DEMO
-  // =========================
-
-  if (page === "fitflow") {
-    return (
-      <FitFlowDemo
-        onBack={() => {
-          setPage("portfolio");
-
-          setTimeout(() => {
-            document
-              .getElementById("work")
-              ?.scrollIntoView({
-                behavior: "smooth",
-              });
-          }, 100);
-        }}
-      />
-    );
-  }
-
-  // =========================
-  // STAYSCAPE DEMO
-  // =========================
-
-  if (page === "stayscape") {
-    return (
-      <StayScapeDemo
-        onBack={() => {
-          setPage("portfolio");
-
-          setTimeout(() => {
-            document
-              .getElementById("work")
-              ?.scrollIntoView({
-                behavior: "smooth",
-              });
-          }, 100);
-        }}
-      />
-    );
-  }
-
-  // =========================
-  // MAIN SHWARA VWEB WEBSITE
-  // =========================
 
   return (
-    <>
-      <Navbar />
+    <AnimatePresence mode="wait">
+      {page !== "portfolio" ? (
+        <Suspense key={page} fallback={<DemoLoaderFallback />}>
+          {page === "aura" && <AuraDemo onBack={returnToPortfolio} />}
+          {page === "bloom" && <BloomDemo onBack={returnToPortfolio} />}
+          {page === "nova" && <NovaDemo onBack={returnToPortfolio} />}
+          {page === "fitflow" && <FitFlowDemo onBack={returnToPortfolio} />}
+          {page === "stayscape" && (
+            <StayScapeDemo onBack={returnToPortfolio} />
+          )}
+        </Suspense>
+      ) : (
+        <motion.div
+          key="portfolio"
+          className="svw-portfolio"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <CustomCursor />
+          <Navbar />
 
-      <main>
-        {/* HOME */}
-        <Hero />
+          <main>
+            <Hero />
 
-        {/* SERVICES */}
-        <Services />
+            <Services
+              onSelectServiceEnquiry={(serviceTitle) =>
+                setEnquiryPrefill((prev) => ({
+                  service: serviceTitle,
+                  notes: "",
+                  version: prev.version + 1,
+                }))
+              }
+            />
 
-        {/* WORK / PROJECTS */}
-        <Projects
-          onOpenProject={(project) => {
-            window.scrollTo(0, 0);
+            <Projects
+              onOpenProject={handleOpenProject}
+              onRequestSimilar={(serviceTitle, notes) =>
+                setEnquiryPrefill((prev) => ({
+                  service: serviceTitle,
+                  notes,
+                  version: prev.version + 1,
+                }))
+              }
+            />
 
-            if (project === "AURA") {
-              setPage("aura");
-            }
+            <About />
 
-            if (project === "Bloom & Brew") {
-              setPage("bloom");
-            }
+            <Process />
 
-            if (project === "NOVA SPACE") {
-              setPage("nova");
-            }
+            <Reviews />
 
-            if (project === "FitFlow") {
-              setPage("fitflow");
-            }
+            <Contact
+              key={enquiryPrefill.version}
+              prefillService={enquiryPrefill.service}
+              prefillNotes={enquiryPrefill.notes}
+            />
+          </main>
 
-            if (project === "StayScape") {
-              setPage("stayscape");
-            }
-          }}
-        />
-
-        {/* ABOUT */}
-        <About />
-
-        {/* PROCESS */}
-        <Process />
-
-        {/* CONTACT */}
-        <Contact />
-      </main>
-    </>
+          <Footer />
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 

@@ -5,7 +5,6 @@ import {
   ArrowRight,
   CalendarDays,
   Check,
-  ChevronDown,
   Compass,
   Heart,
   Hotel,
@@ -17,6 +16,7 @@ import {
   Waves,
   X,
 } from "lucide-react";
+import "../styles/demos/stayscape.css";
 
 const stays = [
   {
@@ -81,13 +81,7 @@ const stays = [
   },
 ];
 
-const stayTypes = [
-  "All",
-  "Beach",
-  "Mountain",
-  "Nature",
-  "City",
-];
+const stayTypes = ["All", "Beach", "Mountain", "Nature", "City"];
 
 function StayScapeDemo({ onBack }) {
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -95,6 +89,7 @@ function StayScapeDemo({ onBack }) {
   const [selectedStay, setSelectedStay] = useState(null);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [booked, setBooked] = useState(false);
+  const [savedIds, setSavedIds] = useState([]);
 
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
@@ -107,21 +102,23 @@ function StayScapeDemo({ onBack }) {
 
   const nights = useMemo(() => {
     if (!checkIn || !checkOut) return 0;
-
     const start = new Date(checkIn);
     const end = new Date(checkOut);
-
     const difference =
-      (end.getTime() - start.getTime()) /
-      (1000 * 60 * 60 * 24);
-
+      (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24);
     return difference > 0 ? difference : 0;
   }, [checkIn, checkOut]);
 
   const bookingTotal =
-    selectedStay && nights > 0
-      ? selectedStay.price * nights
-      : 0;
+    selectedStay && nights > 0 ? selectedStay.price * nights : 0;
+
+  function toggleSaved(stayId) {
+    setSavedIds((prev) =>
+      prev.includes(stayId)
+        ? prev.filter((id) => id !== stayId)
+        : [...prev, stayId]
+    );
+  }
 
   function openBooking(stay) {
     setSelectedStay(stay);
@@ -131,7 +128,6 @@ function StayScapeDemo({ onBack }) {
 
   function closeBooking() {
     setBookingOpen(false);
-
     setTimeout(() => {
       setBooked(false);
     }, 300);
@@ -139,11 +135,7 @@ function StayScapeDemo({ onBack }) {
 
   function handleBooking(event) {
     event.preventDefault();
-
-    if (!selectedStay || nights <= 0) {
-      return;
-    }
-
+    if (!selectedStay || nights <= 0) return;
     setBooked(true);
   }
 
@@ -153,23 +145,14 @@ function StayScapeDemo({ onBack }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
     >
-      {/* BACK */}
-
-      <button
-        className="stayscape-back"
-        onClick={onBack}
-      >
+      <button className="stayscape-back" onClick={onBack}>
         <ArrowLeft size={17} />
         Back to Shwara VWeb
       </button>
 
       {/* NAVBAR */}
-
       <nav className="stayscape-navbar">
-        <a
-          href="#stay-home"
-          className="stayscape-logo"
-        >
+        <a href="#stay-home" className="stayscape-logo">
           Stay<span>Scape</span>
         </a>
 
@@ -179,10 +162,7 @@ function StayScapeDemo({ onBack }) {
           <a href="#stay-story">Why StayScape</a>
         </div>
 
-        <a
-          href="#stay-collection"
-          className="stayscape-explore-nav"
-        >
+        <a href="#stay-collection" className="stayscape-explore-nav">
           Find a Stay
           <ArrowRight size={15} />
         </a>
@@ -197,24 +177,13 @@ function StayScapeDemo({ onBack }) {
 
         {mobileMenu && (
           <div className="stayscape-mobile-menu">
-            <a
-              href="#stay-discover"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#stay-discover" onClick={() => setMobileMenu(false)}>
               Discover
             </a>
-
-            <a
-              href="#stay-collection"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#stay-collection" onClick={() => setMobileMenu(false)}>
               Stays
             </a>
-
-            <a
-              href="#stay-story"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#stay-story" onClick={() => setMobileMenu(false)}>
               Why StayScape
             </a>
           </div>
@@ -222,11 +191,7 @@ function StayScapeDemo({ onBack }) {
       </nav>
 
       {/* HERO */}
-
-      <section
-        className="stayscape-hero"
-        id="stay-home"
-      >
+      <section className="stayscape-hero" id="stay-home">
         <div className="stay-sun"></div>
 
         <motion.div
@@ -235,9 +200,7 @@ function StayScapeDemo({ onBack }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <span>
-            CURATED STAYS · BEAUTIFUL PLACES
-          </span>
+          <span>CURATED STAYS · BEAUTIFUL PLACES</span>
 
           <h1>
             Find your
@@ -245,9 +208,8 @@ function StayScapeDemo({ onBack }) {
           </h1>
 
           <p>
-            Thoughtfully selected stays for slow mornings,
-            spontaneous weekends and journeys worth
-            remembering.
+            Thoughtfully selected stays for slow mornings, spontaneous weekends
+            and journeys worth remembering.
           </p>
         </motion.div>
 
@@ -255,23 +217,35 @@ function StayScapeDemo({ onBack }) {
           className="stay-search-box"
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{
-            delay: 0.4,
-            duration: 0.7,
-          }}
+          transition={{ delay: 0.4, duration: 0.7 }}
         >
           <div>
             <MapPin size={17} />
-
             <span>
-              <small>WHERE</small>
-              Anywhere beautiful
+              <small>DESTINATION</small>
+              <select
+                value={activeType}
+                onChange={(e) => setActiveType(e.target.value)}
+                aria-label="Filter destination type"
+                style={{
+                  background: "transparent",
+                  border: 0,
+                  color: "inherit",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                {stayTypes.map((t) => (
+                  <option key={t} value={t}>
+                    {t === "All" ? "Anywhere beautiful" : t}
+                  </option>
+                ))}
+              </select>
             </span>
           </div>
 
           <div>
             <CalendarDays size={17} />
-
             <span>
               <small>WHEN</small>
               Choose your dates
@@ -280,38 +254,26 @@ function StayScapeDemo({ onBack }) {
 
           <div>
             <Users size={17} />
-
             <span>
               <small>GUESTS</small>
-              2 travellers
+              {guests} travellers
             </span>
           </div>
 
-          <a href="#stay-collection">
+          <a href="#stay-collection" aria-label="Search curated stays">
             <Search size={18} />
           </a>
         </motion.div>
 
         {/* SCENERY */}
-
         <motion.div
           className="stayscape-landscape"
-          initial={{
-            opacity: 0,
-            y: 80,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 1,
-            delay: 0.2,
-          }}
+          initial={{ opacity: 0, y: 80 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.2 }}
         >
           <div className="stay-mountain mountain-back"></div>
           <div className="stay-mountain mountain-front"></div>
-
           <div className="stay-water"></div>
 
           <div className="stay-house">
@@ -324,26 +286,17 @@ function StayScapeDemo({ onBack }) {
           <div className="stay-tree tree-two"></div>
           <div className="stay-tree tree-three"></div>
 
-          <span>
-            SOMEWHERE WORTH STAYING
-          </span>
+          <span>SOMEWHERE WORTH STAYING</span>
         </motion.div>
       </section>
 
       {/* DISCOVER */}
-
-      <section
-        className="stay-discover"
-        id="stay-discover"
-      >
+      <section className="stay-discover" id="stay-discover">
         <span>01 / DISCOVER DIFFERENTLY</span>
 
         <motion.h2
           initial={{ opacity: 0, y: 50 }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
           Not just somewhere
@@ -355,21 +308,16 @@ function StayScapeDemo({ onBack }) {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          StayScape is a fictional travel concept built
-          around discovering places with personality,
-          thoughtful design and memorable surroundings.
+          StayScape is a fictional travel concept built around discovering
+          places with personality, thoughtful design and memorable surroundings.
         </motion.p>
       </section>
 
       {/* STAYS */}
-
-      <section
-        className="stay-collection"
-        id="stay-collection"
-      >
+      <section className="stay-collection" id="stay-collection">
         <div className="stay-collection-heading">
           <div>
-            <span>02 / CURATED STAYS</span>
+            <span>02 / CURATED STAYS ({filteredStays.length})</span>
             <h2>Places to disappear to.</h2>
           </div>
 
@@ -380,9 +328,7 @@ function StayScapeDemo({ onBack }) {
           {stayTypes.map((type) => (
             <button
               key={type}
-              className={
-                activeType === type ? "active" : ""
-              }
+              className={activeType === type ? "active" : ""}
               onClick={() => setActiveType(type)}
             >
               {type}
@@ -390,135 +336,102 @@ function StayScapeDemo({ onBack }) {
           ))}
         </div>
 
-        <motion.div
-          layout
-          className="stay-grid"
-        >
+        <motion.div layout className="stay-grid">
           <AnimatePresence mode="popLayout">
-            {filteredStays.map((stay) => (
-              <motion.article
-                layout
-                className="stay-card"
-                key={stay.id}
-                initial={{
-                  opacity: 0,
-                  scale: 0.95,
-                }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                }}
-                exit={{
-                  opacity: 0,
-                  scale: 0.95,
-                }}
-              >
-                <div
-                  className={`stay-card-image ${stay.className}`}
+            {filteredStays.map((stay) => {
+              const isSaved = savedIds.includes(stay.id);
+              return (
+                <motion.article
+                  layout
+                  className="stay-card"
+                  key={stay.id}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
                 >
-                  <button
-                    className="stay-heart"
-                    aria-label="Save stay"
-                  >
-                    <Heart size={17} />
-                  </button>
-
-                  <div className="stay-illustration">
-                    {stay.icon}
-
-                    <div className="mini-stay-house">
-                      <span></span>
-                    </div>
-                  </div>
-
-                  <span className="stay-type">
-                    {stay.type}
-                  </span>
-                </div>
-
-                <div className="stay-card-content">
-                  <div className="stay-card-heading">
-                    <div>
-                      <h3>{stay.name}</h3>
-
-                      <span>
-                        <MapPin size={12} />
-                        {stay.location}
-                      </span>
-                    </div>
-
-                    <div className="stay-rating">
-                      <Star
-                        size={12}
-                        fill="currentColor"
-                      />
-                      {stay.rating}
-                    </div>
-                  </div>
-
-                  <div className="stay-price-row">
-                    <p>
-                      <strong>
-                        ₹
-                        {stay.price.toLocaleString(
-                          "en-IN"
-                        )}
-                      </strong>
-                      / night
-                    </p>
-
+                  <div className={`stay-card-image ${stay.className}`}>
                     <button
-                      onClick={() =>
-                        openBooking(stay)
-                      }
+                      type="button"
+                      className="stay-heart"
+                      aria-label={isSaved ? "Remove from saved stays" : "Save stay"}
+                      aria-pressed={isSaved}
+                      onClick={() => toggleSaved(stay.id)}
+                      style={{
+                        color: isSaved ? "#d8845e" : undefined,
+                      }}
                     >
-                      View Stay
-                      <ArrowRight size={14} />
+                      <Heart
+                        size={17}
+                        fill={isSaved ? "currentColor" : "none"}
+                      />
                     </button>
+
+                    <div className="stay-illustration">
+                      {stay.icon}
+                      <div className="mini-stay-house">
+                        <span></span>
+                      </div>
+                    </div>
+
+                    <span className="stay-type">{stay.type}</span>
                   </div>
-                </div>
-              </motion.article>
-            ))}
+
+                  <div className="stay-card-content">
+                    <div className="stay-card-heading">
+                      <div>
+                        <h3>{stay.name}</h3>
+                        <span>
+                          <MapPin size={12} />
+                          {stay.location}
+                        </span>
+                      </div>
+
+                      <div className="stay-rating">
+                        <Star size={12} fill="currentColor" />
+                        {stay.rating}
+                      </div>
+                    </div>
+
+                    <div className="stay-price-row">
+                      <p>
+                        <strong>₹{stay.price.toLocaleString("en-IN")}</strong>/
+                        night
+                      </p>
+
+                      <button onClick={() => openBooking(stay)}>
+                        View Stay
+                        <ArrowRight size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
       </section>
 
       {/* STORY */}
-
-      <section
-        className="stayscape-story"
-        id="stay-story"
-      >
+      <section className="stayscape-story" id="stay-story">
         <motion.div
           className="stay-story-visual"
           initial={{ opacity: 0, x: -50 }}
-          whileInView={{
-            opacity: 1,
-            x: 0,
-          }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
         >
           <div className="story-sun"></div>
-
           <div className="story-mountain-one"></div>
           <div className="story-mountain-two"></div>
-
           <div className="story-cabin">
             <span></span>
           </div>
-
-          <small>
-            SLOW DOWN / LOOK AROUND
-          </small>
+          <small>SLOW DOWN / LOOK AROUND</small>
         </motion.div>
 
         <motion.div
           className="stay-story-copy"
           initial={{ opacity: 0, y: 50 }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
           <span>03 / WHY STAYSCAPE</span>
@@ -529,10 +442,9 @@ function StayScapeDemo({ onBack }) {
           </h2>
 
           <p>
-            From the first search to the final booking
-            summary, StayScape explores how a calm,
-            visual-first travel platform could make finding
-            the right stay feel effortless.
+            From the first search to the final booking summary, StayScape
+            explores how a calm, visual-first travel platform could make
+            finding the right stay feel effortless.
           </p>
 
           <div className="stay-benefits">
@@ -555,10 +467,8 @@ function StayScapeDemo({ onBack }) {
       </section>
 
       {/* CTA */}
-
       <section className="stayscape-cta">
         <Compass size={35} />
-
         <span>WHERE TO NEXT?</span>
 
         <h2>
@@ -573,24 +483,16 @@ function StayScapeDemo({ onBack }) {
       </section>
 
       {/* FOOTER */}
-
       <footer className="stayscape-footer">
         <div>
           Stay<span>Scape</span>
         </div>
 
-        <p>
-          Self-initiated travel concept created by
-          Shwara VWeb.
-        </p>
-
-        <small>
-          © 2026 STAYSCAPE CONCEPT
-        </small>
+        <p>Self-initiated travel concept created by Shwara VWeb.</p>
+        <small>© 2026 STAYSCAPE CONCEPT</small>
       </footer>
 
       {/* BOOKING MODAL */}
-
       <AnimatePresence>
         {bookingOpen && selectedStay && (
           <motion.div
@@ -601,34 +503,17 @@ function StayScapeDemo({ onBack }) {
           >
             <motion.div
               className="stay-booking-modal"
-              initial={{
-                opacity: 0,
-                y: 50,
-                scale: 0.96,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 30,
-              }}
+              initial={{ opacity: 0, y: 50, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 30 }}
             >
-              <button
-                className="stay-booking-close"
-                onClick={closeBooking}
-              >
+              <button className="stay-booking-close" onClick={closeBooking}>
                 <X />
               </button>
 
               {!booked ? (
                 <>
-                  <span className="booking-label">
-                    PLAN YOUR STAY
-                  </span>
-
+                  <span className="booking-label">PLAN YOUR STAY (DEMO)</span>
                   <h2>{selectedStay.name}</h2>
 
                   <p className="booking-location">
@@ -636,31 +521,21 @@ function StayScapeDemo({ onBack }) {
                     {selectedStay.location}
                   </p>
 
-                  <div
-                    className={`booking-preview ${selectedStay.className}`}
-                  >
+                  <div className={`booking-preview ${selectedStay.className}`}>
                     <div className="booking-house">
                       <span></span>
                     </div>
-
                     {selectedStay.icon}
                   </div>
 
-                  <form
-                    className="stay-booking-form"
-                    onSubmit={handleBooking}
-                  >
+                  <form className="stay-booking-form" onSubmit={handleBooking}>
                     <div className="stay-date-row">
                       <label>
                         Check in
                         <input
                           type="date"
                           value={checkIn}
-                          onChange={(event) =>
-                            setCheckIn(
-                              event.target.value
-                            )
-                          }
+                          onChange={(event) => setCheckIn(event.target.value)}
                           required
                         />
                       </label>
@@ -670,11 +545,7 @@ function StayScapeDemo({ onBack }) {
                         <input
                           type="date"
                           value={checkOut}
-                          onChange={(event) =>
-                            setCheckOut(
-                              event.target.value
-                            )
-                          }
+                          onChange={(event) => setCheckOut(event.target.value)}
                           required
                         />
                       </label>
@@ -682,34 +553,15 @@ function StayScapeDemo({ onBack }) {
 
                     <label>
                       Guests
-
                       <select
                         value={guests}
-                        onChange={(event) =>
-                          setGuests(
-                            event.target.value
-                          )
-                        }
+                        onChange={(event) => setGuests(event.target.value)}
                       >
-                        <option value="1">
-                          1 Guest
-                        </option>
-
-                        <option value="2">
-                          2 Guests
-                        </option>
-
-                        <option value="3">
-                          3 Guests
-                        </option>
-
-                        <option value="4">
-                          4 Guests
-                        </option>
-
-                        <option value="5">
-                          5 Guests
-                        </option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
                       </select>
                     </label>
 
@@ -717,19 +569,11 @@ function StayScapeDemo({ onBack }) {
                       <div className="booking-summary">
                         <div>
                           <span>
-                            ₹
-                            {selectedStay.price.toLocaleString(
-                              "en-IN"
-                            )}{" "}
-                            × {nights} night
-                            {nights > 1 ? "s" : ""}
+                            ₹{selectedStay.price.toLocaleString("en-IN")} ×{" "}
+                            {nights} night{nights > 1 ? "s" : ""}
                           </span>
-
                           <strong>
-                            ₹
-                            {bookingTotal.toLocaleString(
-                              "en-IN"
-                            )}
+                            ₹{bookingTotal.toLocaleString("en-IN")}
                           </strong>
                         </div>
 
@@ -740,71 +584,46 @@ function StayScapeDemo({ onBack }) {
 
                         <div className="booking-total">
                           <span>Demo total</span>
-
                           <strong>
-                            ₹
-                            {bookingTotal.toLocaleString(
-                              "en-IN"
-                            )}
+                            ₹{bookingTotal.toLocaleString("en-IN")}
                           </strong>
                         </div>
                       </div>
                     )}
 
-                    {checkIn &&
-                      checkOut &&
-                      nights === 0 && (
-                        <p className="stay-date-error">
-                          Check-out must be after
-                          check-in.
-                        </p>
-                      )}
+                    {checkIn && checkOut && nights === 0 && (
+                      <p className="stay-date-error">
+                        Check-out must be after check-in.
+                      </p>
+                    )}
 
-                    <button
-                      type="submit"
-                      disabled={nights <= 0}
-                    >
+                    <button type="submit" disabled={nights <= 0}>
                       Confirm Demo Booking
                       <ArrowRight size={17} />
                     </button>
 
                     <small>
-                      Portfolio demonstration only. No
-                      reservation or payment will be made.
+                      Portfolio demonstration only. No real reservation or
+                      payment will be made.
                     </small>
                   </form>
                 </>
               ) : (
                 <motion.div
                   className="stay-booking-success"
-                  initial={{
-                    opacity: 0,
-                    scale: 0.9,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
                 >
                   <div>
                     <Check size={32} />
                   </div>
-
                   <span>DEMO BOOKING COMPLETE</span>
-
-                  <h2>
-                    Your escape is ready.
-                  </h2>
-
+                  <h2>Your escape is ready.</h2>
                   <p>
-                    This demonstrates a travel booking
-                    experience. No real reservation or
-                    payment has been created.
+                    This demonstrates a travel booking experience. No real
+                    reservation or payment has been created.
                   </p>
-
-                  <button onClick={closeBooking}>
-                    Continue Exploring
-                  </button>
+                  <button onClick={closeBooking}>Continue Exploring</button>
                 </motion.div>
               )}
             </motion.div>

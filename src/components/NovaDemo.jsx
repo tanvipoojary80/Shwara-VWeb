@@ -10,6 +10,7 @@ import {
   MoveHorizontal,
   X,
 } from "lucide-react";
+import "../styles/demos/nova.css";
 
 const projects = [
   {
@@ -19,6 +20,10 @@ const projects = [
     type: "Residential",
     location: "Concept Residence",
     year: "2026",
+    area: "3,400 sq.ft (Concept)",
+    materials: "Honed Travertine · Pale European Oak · Limewash",
+    summary:
+      "Designed around quiet daylight transitions, recessed joinery and tactile mineral finishes for calm everyday living.",
     className: "nova-serene",
   },
   {
@@ -28,6 +33,10 @@ const projects = [
     type: "Workspace",
     location: "Concept Studio",
     year: "2026",
+    area: "2,150 sq.ft (Concept)",
+    materials: "Brushed Aluminium · Smoked Walnut · Acoustic Linen",
+    summary:
+      "An adaptive creative studio concept balancing collaborative timber tables with hushed acoustic focus alcoves.",
     className: "nova-atelier",
   },
   {
@@ -37,6 +46,10 @@ const projects = [
     type: "Hospitality",
     location: "Concept Retreat",
     year: "2026",
+    area: "5,200 sq.ft (Concept)",
+    materials: "Rammed Earth · Terracotta Tile · Hand-trowelled Plaster",
+    summary:
+      "A boutique sanctuary concept celebrating warm earthen geometry, shaded courtyards and natural cross-ventilation.",
     className: "nova-terra",
   },
 ];
@@ -47,6 +60,7 @@ function NovaDemo({ onBack }) {
   const [beforeAmount, setBeforeAmount] = useState(50);
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [detailProject, setDetailProject] = useState(null);
 
   const project = projects[activeProject];
 
@@ -64,7 +78,6 @@ function NovaDemo({ onBack }) {
 
   function closeConsultation() {
     setConsultationOpen(false);
-
     setTimeout(() => {
       setSubmitted(false);
     }, 300);
@@ -87,7 +100,6 @@ function NovaDemo({ onBack }) {
       </button>
 
       {/* NAVBAR */}
-
       <nav className="nova-navbar">
         <a href="#nova-home" className="nova-logo">
           NOVA<span>SPACE</span>
@@ -117,27 +129,15 @@ function NovaDemo({ onBack }) {
 
         {mobileMenu && (
           <div className="nova-mobile-menu">
-            <a
-              href="#nova-projects"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#nova-projects" onClick={() => setMobileMenu(false)}>
               Projects
             </a>
-
-            <a
-              href="#nova-philosophy"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#nova-philosophy" onClick={() => setMobileMenu(false)}>
               Studio
             </a>
-
-            <a
-              href="#nova-transform"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#nova-transform" onClick={() => setMobileMenu(false)}>
               Approach
             </a>
-
             <button
               onClick={() => {
                 setMobileMenu(false);
@@ -151,7 +151,6 @@ function NovaDemo({ onBack }) {
       </nav>
 
       {/* HERO */}
-
       <section className="nova-hero" id="nova-home">
         <motion.div
           className="nova-hero-top"
@@ -175,8 +174,8 @@ function NovaDemo({ onBack }) {
           transition={{ delay: 0.6 }}
         >
           <p>
-            We imagine calm, purposeful environments where
-            material, light and human experience come together.
+            We imagine calm, purposeful environments where material, light and
+            human experience come together.
           </p>
 
           <a href="#nova-projects">
@@ -206,7 +205,6 @@ function NovaDemo({ onBack }) {
       </section>
 
       {/* INTRO */}
-
       <section className="nova-philosophy" id="nova-philosophy">
         <span className="nova-section-number">01</span>
 
@@ -223,16 +221,14 @@ function NovaDemo({ onBack }) {
           </h2>
 
           <p>
-            NOVA SPACE is a fictional interior studio concept
-            exploring simplicity, proportion, natural materials
-            and the relationship between people and the spaces
-            they inhabit.
+            NOVA SPACE is a fictional interior studio concept exploring
+            simplicity, proportion, natural materials and the relationship
+            between people and the spaces they inhabit.
           </p>
         </motion.div>
       </section>
 
       {/* PROJECTS */}
-
       <section className="nova-projects-section" id="nova-projects">
         <div className="nova-project-heading">
           <div>
@@ -241,10 +237,7 @@ function NovaDemo({ onBack }) {
           </div>
 
           <div className="nova-project-controls">
-            <button
-              onClick={previousProject}
-              aria-label="Previous project"
-            >
+            <button onClick={previousProject} aria-label="Previous project">
               <ChevronLeft />
             </button>
 
@@ -252,13 +245,49 @@ function NovaDemo({ onBack }) {
               0{activeProject + 1} / 0{projects.length}
             </span>
 
-            <button
-              onClick={nextProject}
-              aria-label="Next project"
-            >
+            <button onClick={nextProject} aria-label="Next project">
               <ChevronRight />
             </button>
           </div>
+        </div>
+
+        {/* Horizontal Quick Gallery Strip */}
+        <div
+          style={{
+            display: "flex",
+            gap: "14px",
+            overflowX: "auto",
+            paddingBottom: "18px",
+            marginBottom: "24px",
+          }}
+        >
+          {projects.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveProject(idx)}
+              style={{
+                minWidth: "210px",
+                textAlign: "left",
+                padding: "14px 18px",
+                borderRadius: "12px",
+                border:
+                  idx === activeProject
+                    ? "1.5px solid #1d1d1b"
+                    : "1px solid rgba(29,29,27,0.18)",
+                background: idx === activeProject ? "#1d1d1b" : "transparent",
+                color: idx === activeProject ? "#e9e7e1" : "#1d1d1b",
+                cursor: "pointer",
+              }}
+            >
+              <small style={{ display: "block", opacity: 0.7 }}>
+                {item.number} · {item.type.toUpperCase()}
+              </small>
+              <strong style={{ display: "block", marginTop: "4px", fontSize: "16px" }}>
+                {item.title}
+              </strong>
+            </button>
+          ))}
         </div>
 
         <AnimatePresence mode="wait">
@@ -270,9 +299,7 @@ function NovaDemo({ onBack }) {
             exit={{ opacity: 0, x: -60 }}
             transition={{ duration: 0.45 }}
           >
-            <div
-              className={`nova-project-visual ${project.className}`}
-            >
+            <div className={`nova-project-visual ${project.className}`}>
               <div className="nova-room">
                 <div className="room-ceiling"></div>
                 <div className="room-window"></div>
@@ -286,7 +313,6 @@ function NovaDemo({ onBack }) {
 
             <div className="nova-project-information">
               <span>{project.type}</span>
-
               <h3>{project.title}</h3>
 
               <div>
@@ -299,7 +325,7 @@ function NovaDemo({ onBack }) {
                 <strong>{project.year}</strong>
               </div>
 
-              <button>
+              <button onClick={() => setDetailProject(project)}>
                 View project
                 <ArrowRight size={16} />
               </button>
@@ -309,7 +335,6 @@ function NovaDemo({ onBack }) {
       </section>
 
       {/* BEFORE / AFTER */}
-
       <section className="nova-transform" id="nova-transform">
         <div className="nova-transform-heading">
           <span>03 / TRANSFORMATION</span>
@@ -320,8 +345,8 @@ function NovaDemo({ onBack }) {
           </h2>
 
           <p>
-            Drag the control to explore a conceptual
-            before-and-after transformation.
+            Drag the control to explore a conceptual before-and-after
+            transformation.
           </p>
         </div>
 
@@ -339,9 +364,7 @@ function NovaDemo({ onBack }) {
 
           <div
             className="comparison-before"
-            style={{
-              width: `${beforeAmount}%`,
-            }}
+            style={{ width: `${beforeAmount}%` }}
           >
             <div className="before-room">
               <div className="before-window"></div>
@@ -354,9 +377,7 @@ function NovaDemo({ onBack }) {
 
           <div
             className="comparison-line"
-            style={{
-              left: `${beforeAmount}%`,
-            }}
+            style={{ left: `${beforeAmount}%` }}
           >
             <div>
               <MoveHorizontal size={19} />
@@ -370,21 +391,18 @@ function NovaDemo({ onBack }) {
             max="90"
             value={beforeAmount}
             aria-label="Before and after comparison"
-            onChange={(event) =>
-              setBeforeAmount(event.target.value)
-            }
+            onChange={(event) => setBeforeAmount(event.target.value)}
           />
         </div>
       </section>
 
       {/* CTA */}
-
       <section className="nova-cta">
         <span>HAVE A SPACE IN MIND?</span>
 
         <h2>
-          Let's shape
-          <em> what's next.</em>
+          Let&apos;s shape
+          <em> what&apos;s next.</em>
         </h2>
 
         <button onClick={() => setConsultationOpen(true)}>
@@ -394,22 +412,98 @@ function NovaDemo({ onBack }) {
       </section>
 
       {/* FOOTER */}
-
       <footer className="nova-footer">
         <div className="nova-footer-logo">
           NOVA<span>SPACE</span>
         </div>
 
-        <p>
-          Self-initiated interior design concept created by
-          Shwara VWeb.
-        </p>
-
+        <p>Self-initiated interior design concept created by Shwara VWeb.</p>
         <small>© 2026 NOVA SPACE CONCEPT</small>
       </footer>
 
-      {/* CONSULTATION */}
+      {/* PROJECT DETAIL MODAL */}
+      <AnimatePresence>
+        {detailProject && (
+          <motion.div
+            className="nova-modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setDetailProject(null)}
+          >
+            <motion.div
+              className="nova-modal"
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, y: 40, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20 }}
+            >
+              <button
+                className="nova-modal-close"
+                onClick={() => setDetailProject(null)}
+                aria-label="Close project details"
+              >
+                <X />
+              </button>
 
+              <span>
+                {detailProject.number} · {detailProject.type.toUpperCase()} CONCEPT
+              </span>
+              <h2>{detailProject.title}</h2>
+              <p>{detailProject.summary}</p>
+
+              <div
+                style={{
+                  marginTop: "20px",
+                  padding: "16px",
+                  borderRadius: "12px",
+                  background: "rgba(29,29,27,0.06)",
+                  display: "grid",
+                  gap: "10px",
+                  fontSize: "13.5px",
+                }}
+              >
+                <div>
+                  <strong>Scale:</strong> {detailProject.area}
+                </div>
+                <div>
+                  <strong>Material Palette:</strong> {detailProject.materials}
+                </div>
+                <div>
+                  <strong>Location:</strong> {detailProject.location}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setDetailProject(null);
+                  setConsultationOpen(true);
+                }}
+                style={{
+                  marginTop: "24px",
+                  width: "100%",
+                  padding: "14px 20px",
+                  borderRadius: "999px",
+                  border: 0,
+                  background: "#1d1d1b",
+                  color: "#e9e7e1",
+                  display: "inline-flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: "8px",
+                  cursor: "pointer",
+                }}
+              >
+                Request Concept Consultation
+                <ArrowRight size={17} />
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* CONSULTATION MODAL */}
       <AnimatePresence>
         {consultationOpen && (
           <motion.div
@@ -420,20 +514,9 @@ function NovaDemo({ onBack }) {
           >
             <motion.div
               className="nova-modal"
-              initial={{
-                opacity: 0,
-                y: 50,
-                scale: 0.96,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 30,
-              }}
+              initial={{ opacity: 0, y: 50, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 30 }}
             >
               <button
                 className="nova-modal-close"
@@ -445,28 +528,19 @@ function NovaDemo({ onBack }) {
               {!submitted ? (
                 <>
                   <span>PROJECT ENQUIRY</span>
-
                   <h2>
                     Tell us about
                     <em> your space.</em>
                   </h2>
-
                   <p>
-                    This is a portfolio demonstration.
-                    No enquiry will actually be submitted.
+                    This is a portfolio demonstration. No enquiry will actually
+                    be submitted.
                   </p>
 
-                  <form
-                    className="nova-form"
-                    onSubmit={submitConsultation}
-                  >
+                  <form className="nova-form" onSubmit={submitConsultation}>
                     <label>
                       Your name
-                      <input
-                        type="text"
-                        placeholder="Name"
-                        required
-                      />
+                      <input type="text" placeholder="Name" required />
                     </label>
 
                     <label>
@@ -480,12 +554,10 @@ function NovaDemo({ onBack }) {
 
                     <label>
                       Project type
-
                       <select defaultValue="">
                         <option value="" disabled>
                           Select project type
                         </option>
-
                         <option>Residential</option>
                         <option>Commercial</option>
                         <option>Hospitality</option>
@@ -495,7 +567,6 @@ function NovaDemo({ onBack }) {
 
                     <label>
                       Tell us about the project
-
                       <textarea
                         rows="4"
                         placeholder="A little about your space..."
@@ -512,33 +583,19 @@ function NovaDemo({ onBack }) {
               ) : (
                 <motion.div
                   className="nova-success"
-                  initial={{
-                    opacity: 0,
-                    scale: 0.9,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
                 >
                   <div>
                     <Check size={30} />
                   </div>
-
                   <span>DEMO COMPLETE</span>
-
-                  <h2>
-                    Enquiry interaction complete.
-                  </h2>
-
+                  <h2>Enquiry interaction complete.</h2>
                   <p>
-                    A real client website could connect this
-                    flow to email, a CRM or another backend.
+                    A real client website could connect this flow to email, a
+                    CRM or another backend.
                   </p>
-
-                  <button onClick={closeConsultation}>
-                    Continue Exploring
-                  </button>
+                  <button onClick={closeConsultation}>Continue Exploring</button>
                 </motion.div>
               )}
             </motion.div>

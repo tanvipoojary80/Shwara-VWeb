@@ -12,6 +12,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import "../styles/demos/bloom.css";
 
 const menuItems = [
   {
@@ -20,6 +21,7 @@ const menuItems = [
     category: "Coffee",
     price: 220,
     description: "Espresso, steamed milk, wild honey and cinnamon.",
+    note: "Served hot or over ice",
     emoji: "☕",
   },
   {
@@ -28,6 +30,7 @@ const menuItems = [
     category: "Coffee",
     price: 250,
     description: "Cold brew topped with our soft vanilla cream.",
+    note: "18-hour slow steep",
     emoji: "🥤",
   },
   {
@@ -36,6 +39,7 @@ const menuItems = [
     category: "Refreshers",
     price: 210,
     description: "Strawberry, mint, citrus and sparkling water.",
+    note: "House-made fruit reduction",
     emoji: "🍓",
   },
   {
@@ -44,6 +48,7 @@ const menuItems = [
     category: "Refreshers",
     price: 190,
     description: "Black tea, peach, lemon and plenty of ice.",
+    note: "Lightly sweetened",
     emoji: "🍑",
   },
   {
@@ -52,6 +57,7 @@ const menuItems = [
     category: "Brunch",
     price: 320,
     description: "Sourdough, avocado, greens and roasted tomatoes.",
+    note: "Freshly baked country loaf",
     emoji: "🥑",
   },
   {
@@ -60,30 +66,25 @@ const menuItems = [
     category: "Brunch",
     price: 340,
     description: "Fluffy pancakes with berries, cream and maple.",
+    note: "Weekend favourite",
     emoji: "🥞",
   },
 ];
 
-const menuCategories = [
-  "All",
-  "Coffee",
-  "Refreshers",
-  "Brunch",
-];
+const menuCategories = ["All", "Coffee", "Refreshers", "Brunch"];
 
 function BloomDemo({ onBack }) {
   const [category, setCategory] = useState("All");
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [reservationOpen, setReservationOpen] =
-    useState(false);
+  const [reservationOpen, setReservationOpen] = useState(false);
   const [reserved, setReserved] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [selectedItemId, setSelectedItemId] = useState(null);
 
   const filteredMenu =
     category === "All"
       ? menuItems
-      : menuItems.filter(
-          (item) => item.category === category
-        );
+      : menuItems.filter((item) => item.category === category);
 
   function handleReservation(event) {
     event.preventDefault();
@@ -92,10 +93,16 @@ function BloomDemo({ onBack }) {
 
   function closeReservation() {
     setReservationOpen(false);
-
     setTimeout(() => {
       setReserved(false);
     }, 300);
+  }
+
+  function handleArtMove(e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -18;
+    setTilt({ x, y });
   }
 
   return (
@@ -104,22 +111,16 @@ function BloomDemo({ onBack }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
     >
-      {/* BACK TO PORTFOLIO */}
-
-      <button
-        className="bloom-back"
-        onClick={onBack}
-      >
+      <button className="bloom-back" onClick={onBack}>
         <ArrowLeft size={17} />
         Back to Shwara VWeb
       </button>
 
       {/* NAVBAR */}
-
       <nav className="bloom-navbar">
         <a href="#bloom-home" className="bloom-logo">
           <span>Bloom</span>
-          <strong>& Brew</strong>
+          <strong>&amp; Brew</strong>
         </a>
 
         <div className="bloom-nav-links">
@@ -146,27 +147,15 @@ function BloomDemo({ onBack }) {
 
         {mobileMenu && (
           <div className="bloom-mobile-menu">
-            <a
-              href="#bloom-story"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#bloom-story" onClick={() => setMobileMenu(false)}>
               Our Story
             </a>
-
-            <a
-              href="#bloom-menu"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#bloom-menu" onClick={() => setMobileMenu(false)}>
               Menu
             </a>
-
-            <a
-              href="#bloom-visit"
-              onClick={() => setMobileMenu(false)}
-            >
+            <a href="#bloom-visit" onClick={() => setMobileMenu(false)}>
               Visit
             </a>
-
             <button
               onClick={() => {
                 setMobileMenu(false);
@@ -180,11 +169,7 @@ function BloomDemo({ onBack }) {
       </nav>
 
       {/* HERO */}
-
-      <section
-        className="bloom-hero"
-        id="bloom-home"
-      >
+      <section className="bloom-hero" id="bloom-home">
         <motion.div
           className="bloom-hero-copy"
           initial={{ opacity: 0, y: 40 }}
@@ -201,8 +186,8 @@ function BloomDemo({ onBack }) {
           </h1>
 
           <p>
-            Thoughtful coffee, fresh food and a little
-            corner made for conversations.
+            Thoughtful coffee, fresh food and a little corner made for
+            conversations.
           </p>
 
           <div className="bloom-hero-actions">
@@ -211,9 +196,7 @@ function BloomDemo({ onBack }) {
               <ArrowRight size={17} />
             </a>
 
-            <button
-              onClick={() => setReservationOpen(true)}
-            >
+            <button onClick={() => setReservationOpen(true)}>
               Book a table
             </button>
           </div>
@@ -223,45 +206,80 @@ function BloomDemo({ onBack }) {
           className="bloom-hero-art"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{
-            duration: 1,
-            delay: 0.2,
-          }}
+          transition={{ duration: 1, delay: 0.2 }}
+          onMouseMove={handleArtMove}
+          onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >
-          <div className="bloom-circle">
+          <div
+            className="bloom-circle"
+            style={{
+              transform: `perspective(900px) rotateY(${tilt.x}deg) rotateX(${tilt.y}deg)`,
+              transition: "transform 0.25s ease-out",
+            }}
+          >
             <motion.div
               className="bloom-cup"
-              animate={{
-                y: [0, -8, 0],
-                rotate: [-2, 2, -2],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+              animate={{ y: [0, -8, 0], rotate: [-2, 2, -2] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             >
               <div className="coffee-top">
-                <div className="coffee-heart">
-                  ♥
-                </div>
+                <div className="coffee-heart">♥</div>
               </div>
-
-              <span>B&B</span>
+              <span>B&amp;B</span>
             </motion.div>
 
-            <div className="bloom-leaf leaf-one">
+            <motion.div
+              className="bloom-leaf leaf-one"
+              animate={{ y: [0, -6, 0], rotate: [0, 12, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+            >
               ☘
-            </div>
+            </motion.div>
 
-            <div className="bloom-leaf leaf-two">
+            <motion.div
+              className="bloom-leaf leaf-two"
+              animate={{ y: [0, 7, 0], rotate: [0, -10, 0] }}
+              transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
+            >
               ✿
-            </div>
+            </motion.div>
+
+            {/* Floating coffee bean accents */}
+            <motion.span
+              aria-hidden="true"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+              style={{
+                position: "absolute",
+                top: "20%",
+                left: "16%",
+                width: "18px",
+                height: "12px",
+                borderRadius: "50%",
+                background: "#5b3a24",
+                transform: "rotate(-28deg)",
+                boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.2)",
+              }}
+            />
+            <motion.span
+              aria-hidden="true"
+              animate={{ y: [0, 9, 0] }}
+              transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+              style={{
+                position: "absolute",
+                bottom: "22%",
+                right: "18%",
+                width: "16px",
+                height: "11px",
+                borderRadius: "50%",
+                background: "#6b442b",
+                transform: "rotate(24deg)",
+              }}
+            />
           </div>
 
           <div className="bloom-rating-card">
             <Coffee size={18} />
-
             <div>
               <strong>Freshly brewed</strong>
               <span>Made with care</span>
@@ -271,7 +289,6 @@ function BloomDemo({ onBack }) {
       </section>
 
       {/* MARQUEE */}
-
       <div className="bloom-marquee">
         <div>
           <span>GOOD COFFEE ✿</span>
@@ -284,11 +301,7 @@ function BloomDemo({ onBack }) {
       </div>
 
       {/* STORY */}
-
-      <section
-        className="bloom-story"
-        id="bloom-story"
-      >
+      <section className="bloom-story" id="bloom-story">
         <motion.div
           className="bloom-story-art"
           initial={{ opacity: 0, x: -60 }}
@@ -321,29 +334,23 @@ function BloomDemo({ onBack }) {
           </h2>
 
           <p>
-            Bloom & Brew is a fictional neighbourhood café
-            concept built around simple food, carefully
-            brewed coffee and spaces that invite people to
-            slow down.
+            Bloom &amp; Brew is a fictional neighbourhood café concept built
+            around simple food, carefully brewed coffee and spaces that invite
+            people to slow down.
           </p>
 
           <p>
-            This self-initiated concept demonstrates a warm,
-            approachable hospitality experience designed by
-            Shwara VWeb.
+            This self-initiated concept demonstrates a warm, approachable
+            hospitality experience designed by Shwara VWeb.
           </p>
         </motion.div>
       </section>
 
       {/* MENU */}
-
-      <section
-        className="bloom-menu-section"
-        id="bloom-menu"
-      >
+      <section className="bloom-menu-section" id="bloom-menu">
         <div className="bloom-menu-heading">
           <div>
-            <span>WHAT WE'RE SERVING</span>
+            <span>WHAT WE&apos;RE SERVING</span>
             <h2>A little something for everyone.</h2>
           </div>
 
@@ -354,9 +361,7 @@ function BloomDemo({ onBack }) {
           {menuCategories.map((item) => (
             <button
               key={item}
-              className={
-                category === item ? "active" : ""
-              }
+              className={category === item ? "active" : ""}
               onClick={() => setCategory(item)}
             >
               {item}
@@ -364,56 +369,53 @@ function BloomDemo({ onBack }) {
           ))}
         </div>
 
-        <motion.div
-          layout
-          className="bloom-menu-grid"
-        >
+        <motion.div layout className="bloom-menu-grid">
           <AnimatePresence mode="popLayout">
-            {filteredMenu.map((item) => (
-              <motion.article
-                layout
-                className="bloom-menu-card"
-                key={item.id}
-                initial={{
-                  opacity: 0,
-                  scale: 0.95,
-                }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                }}
-                exit={{
-                  opacity: 0,
-                  scale: 0.95,
-                }}
-              >
-                <div className="menu-emoji">
-                  {item.emoji}
-                </div>
+            {filteredMenu.map((item) => {
+              const isSelected = selectedItemId === item.id;
+              return (
+                <motion.article
+                  layout
+                  className="bloom-menu-card"
+                  key={item.id}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  whileHover={{ y: -6 }}
+                  onClick={() =>
+                    setSelectedItemId(isSelected ? null : item.id)
+                  }
+                  style={{ cursor: "pointer" }}
+                >
+                  <div className="menu-emoji">{item.emoji}</div>
 
-                <div className="menu-card-top">
-                  <span>{item.category}</span>
+                  <div className="menu-card-top">
+                    <span>{item.category}</span>
+                    <strong>₹{item.price}</strong>
+                  </div>
 
-                  <strong>
-                    ₹{item.price}
-                  </strong>
-                </div>
-
-                <h3>{item.name}</h3>
-
-                <p>{item.description}</p>
-              </motion.article>
-            ))}
+                  <h3>{item.name}</h3>
+                  <p>{item.description}</p>
+                  <small
+                    style={{
+                      display: "block",
+                      marginTop: "12px",
+                      fontSize: "12px",
+                      color: "#5d7455",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {isSelected ? `✦ ${item.note}` : "Tap for tasting note"}
+                  </small>
+                </motion.article>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
       </section>
 
       {/* VISIT */}
-
-      <section
-        className="bloom-visit"
-        id="bloom-visit"
-      >
+      <section className="bloom-visit" id="bloom-visit">
         <div className="bloom-visit-content">
           <span>COME SAY HELLO</span>
 
@@ -427,9 +429,7 @@ function BloomDemo({ onBack }) {
               <MapPin />
               <div>
                 <strong>Concept Location</strong>
-                <span>
-                  Created for portfolio demonstration
-                </span>
+                <span>Created for portfolio demonstration</span>
               </div>
             </div>
 
@@ -437,26 +437,19 @@ function BloomDemo({ onBack }) {
               <Clock />
               <div>
                 <strong>Opening Hours</strong>
-                <span>
-                  Mon – Sun · 8:00 AM – 9:00 PM
-                </span>
+                <span>Mon – Sun · 8:00 AM – 9:00 PM</span>
               </div>
             </div>
           </div>
 
-          <button
-            onClick={() => setReservationOpen(true)}
-          >
+          <button onClick={() => setReservationOpen(true)}>
             Reserve your table
             <ArrowRight size={18} />
           </button>
         </div>
 
         <div className="bloom-visit-art">
-          <div className="visit-flower">
-            ✿
-          </div>
-
+          <div className="visit-flower">✿</div>
           <div className="visit-circle-text">
             BLOOM · BREW · BRUNCH · REPEAT ·
           </div>
@@ -464,24 +457,17 @@ function BloomDemo({ onBack }) {
       </section>
 
       {/* FOOTER */}
-
       <footer className="bloom-footer">
         <div>
           <span>Bloom</span>
-          <strong>& Brew</strong>
+          <strong>&amp; Brew</strong>
         </div>
 
-        <p>
-          Self-initiated café concept by Shwara VWeb.
-        </p>
-
-        <small>
-          © 2026 BLOOM & BREW CONCEPT
-        </small>
+        <p>Self-initiated café concept by Shwara VWeb.</p>
+        <small>© 2026 BLOOM &amp; BREW CONCEPT</small>
       </footer>
 
       {/* RESERVATION MODAL */}
-
       <AnimatePresence>
         {reservationOpen && (
           <motion.div
@@ -492,21 +478,9 @@ function BloomDemo({ onBack }) {
           >
             <motion.div
               className="reservation-modal"
-              initial={{
-                opacity: 0,
-                y: 50,
-                scale: 0.95,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 30,
-                scale: 0.96,
-              }}
+              initial={{ opacity: 0, y: 50, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 30, scale: 0.96 }}
             >
               <button
                 className="reservation-close"
@@ -517,16 +491,11 @@ function BloomDemo({ onBack }) {
 
               {!reserved ? (
                 <>
-                  <span className="reservation-label">
-                    SAVE YOUR SPOT
-                  </span>
-
+                  <span className="reservation-label">SAVE YOUR SPOT</span>
                   <h2>Reserve a table.</h2>
-
                   <p>
-                    Choose your preferred details below.
-                    This is a portfolio demonstration, so
-                    no real reservation will be submitted.
+                    Choose your preferred details below. This is a portfolio
+                    demonstration, so no real reservation will be submitted.
                   </p>
 
                   <form
@@ -535,59 +504,32 @@ function BloomDemo({ onBack }) {
                   >
                     <label>
                       Name
-                      <input
-                        type="text"
-                        placeholder="Your name"
-                        required
-                      />
+                      <input type="text" placeholder="Your name" required />
                     </label>
 
                     <div className="reservation-row">
                       <label>
                         <CalendarDays size={16} />
                         Date
-
-                        <input
-                          type="date"
-                          required
-                        />
+                        <input type="date" required />
                       </label>
 
                       <label>
                         <Clock size={16} />
                         Time
-
-                        <input
-                          type="time"
-                          required
-                        />
+                        <input type="time" required />
                       </label>
                     </div>
 
                     <label>
                       <Users size={16} />
                       Guests
-
                       <select defaultValue="2">
-                        <option value="1">
-                          1 Guest
-                        </option>
-
-                        <option value="2">
-                          2 Guests
-                        </option>
-
-                        <option value="3">
-                          3 Guests
-                        </option>
-
-                        <option value="4">
-                          4 Guests
-                        </option>
-
-                        <option value="5">
-                          5+ Guests
-                        </option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5+ Guests</option>
                       </select>
                     </label>
 
@@ -600,36 +542,19 @@ function BloomDemo({ onBack }) {
               ) : (
                 <motion.div
                   className="reservation-success"
-                  initial={{
-                    opacity: 0,
-                    scale: 0.9,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
                 >
                   <div>
                     <Check size={35} />
                   </div>
-
                   <span>DEMO COMPLETE</span>
-
-                  <h2>
-                    Your table would be reserved!
-                  </h2>
-
+                  <h2>Your table would be reserved!</h2>
                   <p>
-                    This interaction demonstrates how a
-                    reservation flow could work for a real
-                    café website.
+                    This interaction demonstrates how a reservation flow could
+                    work for a real café website. No actual booking was made.
                   </p>
-
-                  <button
-                    onClick={closeReservation}
-                  >
-                    Continue Exploring
-                  </button>
+                  <button onClick={closeReservation}>Continue Exploring</button>
                 </motion.div>
               )}
             </motion.div>

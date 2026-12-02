@@ -1,254 +1,284 @@
-import { motion } from "motion/react";
+import { Suspense, lazy, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowUpRight,
-  ShoppingBag,
-  Coffee,
-  House,
-  Dumbbell,
-  Plane,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Laptop,
+  Smartphone,
+  Sparkles,
   Volume2,
+  VolumeX,
 } from "lucide-react";
+import { PROJECTS_DATA } from "../data/portfolioData";
+import MagneticButton from "./MagneticButton";
 
-const projects = [
-  {
-    id: "01",
-    category: "FASHION / E-COMMERCE",
-    title: "AURA",
-    subtitle: "Premium Fashion Experience",
-    description:
-      "A luxury fashion store concept featuring editorial layouts, product discovery, filtering and a refined shopping experience.",
-    className: "aura-project",
-    icon: <ShoppingBag />,
-  },
-  {
-    id: "02",
-    category: "CAFÉ / HOSPITALITY",
-    title: "Bloom & Brew",
-    subtitle: "Coffee, Community & Comfort",
-    description:
-      "A warm café experience featuring an interactive menu, reservation journey, gallery and responsive mobile interface.",
-    className: "bloom-project",
-    icon: <Coffee />,
-  },
-  {
-    id: "03",
-    category: "INTERIOR / ARCHITECTURE",
-    title: "NOVA SPACE",
-    subtitle: "Spaces Made Meaningful",
-    description:
-      "A visual-first interior studio portfolio featuring immersive project galleries and a consultation experience.",
-    className: "nova-project",
-    icon: <House />,
-  },
-  {
-    id: "04",
-    category: "FITNESS / WELLNESS",
-    title: "FitFlow",
-    subtitle: "Move Better. Live Stronger.",
-    description:
-      "A modern fitness platform concept with workout discovery, trainer profiles and membership experiences.",
-    className: "fit-project",
-    icon: <Dumbbell />,
-  },
-  {
-    id: "05",
-    category: "TRAVEL / HOSPITALITY",
-    title: "StayScape",
-    subtitle: "Find Your Next Escape",
-    description:
-      "A travel and accommodation concept focused on destination discovery, beautiful stays and an intuitive booking journey.",
-    className: "stay-project",
-    icon: <Plane />,
-  },
-];
+const ProjectDeviceShowcase = lazy(() =>
+  import("./three/ProjectDeviceShowcase")
+);
 
-function speakProject(project) {
-  window.speechSynthesis.cancel();
+function Projects({ onOpenProject, onRequestSimilar }) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [viewMode, setViewMode] = useState("desktop");
+  const [featuresOpen, setFeaturesOpen] = useState(false);
+  const [speakingId, setSpeakingId] = useState(null);
 
-  const text = `${project.title}. ${project.subtitle}. ${project.description}. This is a self initiated concept project created to demonstrate the design and development capabilities of Shwara VWeb.`;
+  const activeProject = PROJECTS_DATA[activeIdx];
 
-  const speech = new SpeechSynthesisUtterance(text);
+  function selectProject(index) {
+    setActiveIdx(index);
+    setFeaturesOpen(false);
+  }
 
-  speech.rate = 0.95;
-  speech.pitch = 1;
+  function handlePrev() {
+    selectProject(activeIdx === 0 ? PROJECTS_DATA.length - 1 : activeIdx - 1);
+  }
 
-  window.speechSynthesis.speak(speech);
-}
+  function handleNext() {
+    selectProject(activeIdx === PROJECTS_DATA.length - 1 ? 0 : activeIdx + 1);
+  }
 
-function Projects({ onOpenProject }) {
+  function toggleSpeakProject(project) {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+
+    if (speakingId === project.id) {
+      window.speechSynthesis.cancel();
+      setSpeakingId(null);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const text = `${project.title}. ${project.subtitle}. ${project.description} This is a self-initiated concept project created to demonstrate the design and development capabilities of Shwara VWeb.`;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.95;
+    utterance.pitch = 1;
+    utterance.onend = () => setSpeakingId(null);
+    utterance.onerror = () => setSpeakingId(null);
+    setSpeakingId(project.id);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function handleWantSimilar(project) {
+    onRequestSimilar?.(
+      project.key === "AURA"
+        ? "E-commerce Development"
+        : "Website Development",
+      `Interested in a custom website inspired by the ${project.title} (${project.category}) concept.`
+    );
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   return (
-    <section className="projects section" id="work">
+    <section className="svw-projects" id="work">
+      <div className="svw-container">
+        <motion.div
+          className="svw-section-header svw-section-header--dark"
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65 }}
+        >
+          <span className="svw-eyebrow svw-eyebrow--gold">SELECTED CONCEPT WORK</span>
+          <div className="svw-header-split">
+            <h2>
+              Different industries.
+              <br />
+              <em>Different experiences.</em>
+            </h2>
+            <p>
+              Self-initiated concept projects created to demonstrate how Shwara
+              VWeb approaches different businesses, audiences and interactive
+              digital experiences.
+            </p>
+          </div>
+        </motion.div>
 
-      <motion.div
-        className="section-heading projects-heading"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        <span className="eyebrow">SELECTED CONCEPT WORK</span>
+        {/* Horizontal Interactive Project Selector Strip */}
+        <div className="svw-project-rail" role="tablist" aria-label="Concept projects">
+          {PROJECTS_DATA.map((project, index) => (
+            <button
+              key={project.id}
+              type="button"
+              role="tab"
+              aria-selected={index === activeIdx}
+              className={`svw-project-tab ${index === activeIdx ? "is-active" : ""}`}
+              onClick={() => selectProject(index)}
+            >
+              <span className="svw-tab-num">{project.id}</span>
+              <span className="svw-tab-name">{project.title}</span>
+              <small>{project.category}</small>
+            </button>
+          ))}
+        </div>
 
-        <h2>
-          Different industries.
-          <span> Different experiences.</span>
-        </h2>
-
-        <p>
-          Self-initiated concepts created to demonstrate how Shwara VWeb can
-          approach different businesses, audiences and digital experiences.
-        </p>
-      </motion.div>
-
-      <div className="projects-list">
-
-        {projects.map((project, index) => (
-          <motion.article
-            className={`project-card ${project.className}`}
-            key={project.id}
-            initial={{ opacity: 0, y: 70 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7 }}
-          >
-
-            <div className="project-info">
-
-              <div>
-                <span className="concept-label">
-                  CONCEPT PROJECT · SELF-INITIATED
-                </span>
-
-                <span className="project-category">
-                  {project.category}
-                </span>
-              </div>
-
-              <h3>{project.title}</h3>
-
-              <h4>{project.subtitle}</h4>
-
-              <p>{project.description}</p>
-
-              <div className="project-actions">
-
-                <button
-  className="demo-btn"
-  onClick={() => onOpenProject?.(project.title)}
->
-  View Live Demo
-  <ArrowUpRight size={18} />
-</button>
-
-                <button
-                  className="speak-btn"
-                  onClick={() => speakProject(project)}
-                  aria-label={`Listen to ${project.title} project description`}
-                >
-                  <Volume2 size={18} />
-                  Listen
-                </button>
-
-              </div>
-
-            </div>
-
-            <div className="project-preview">
-
+        {/* Main Interactive Showroom Stage */}
+        <div className="svw-showroom-card">
+          <div className="svw-showroom-info">
+            <AnimatePresence mode="wait">
               <motion.div
-                className="project-browser"
-                whileHover={{
-                  rotateY: -4,
-                  rotateX: 3,
-                  scale: 1.02,
-                }}
+                key={activeProject.id}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.35 }}
               >
-                <div className="project-browser-bar">
-                  <div>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-
-                  <small>{project.title.toLowerCase().replaceAll(" ", "")}.demo</small>
+                <div className="svw-project-badges">
+                  <span className="svw-concept-pill">
+                    CONCEPT PROJECT · SELF-INITIATED
+                  </span>
+                  <span className="svw-project-cat">{activeProject.category}</span>
                 </div>
 
-                <div className="project-screen">
+                <h3 className="svw-project-title">{activeProject.title}</h3>
+                <h4 className="svw-project-subtitle">{activeProject.subtitle}</h4>
+                <p className="svw-project-desc">{activeProject.description}</p>
 
-                  <div className="project-demo-nav">
-                    <strong>{project.title}</strong>
+                <div className="svw-project-controls-row">
+                  <MagneticButton
+                    type="button"
+                    className="svw-btn-primary"
+                    onClick={() => onOpenProject?.(activeProject.key)}
+                  >
+                    Launch Live Demo
+                    <ArrowUpRight size={17} />
+                  </MagneticButton>
 
-                    <div>
-                      <span></span>
-                      <span></span>
-                      <span></span>
-                    </div>
-                  </div>
-
-                  <div className="project-demo-content">
-
-                    <motion.div
-                      className="project-large-icon"
-                      animate={{ y: [0, -8, 0] }}
-                      transition={{
-                        duration: 4 + index * 0.3,
-                        repeat: Infinity,
-                        ease: "easeInOut",
+                  <button
+                    type="button"
+                    className="svw-btn-outline"
+                    onClick={() => setFeaturesOpen((prev) => !prev)}
+                    aria-expanded={featuresOpen}
+                  >
+                    Explore Features
+                    <ChevronDown
+                      size={16}
+                      style={{
+                        transform: featuresOpen ? "rotate(180deg)" : "none",
+                        transition: "transform 0.25s ease",
                       }}
+                    />
+                  </button>
+
+                  <button
+                    type="button"
+                    className={`svw-btn-icon ${
+                      speakingId === activeProject.id ? "is-speaking" : ""
+                    }`}
+                    onClick={() => toggleSpeakProject(activeProject)}
+                    aria-label={
+                      speakingId === activeProject.id
+                        ? `Stop narration for ${activeProject.title}`
+                        : `Listen to ${activeProject.title} project description`
+                    }
+                  >
+                    {speakingId === activeProject.id ? (
+                      <VolumeX size={17} />
+                    ) : (
+                      <Volume2 size={17} />
+                    )}
+                    <span>{speakingId === activeProject.id ? "Stop" : "Listen"}</span>
+                  </button>
+                </div>
+
+                <AnimatePresence>
+                  {featuresOpen && (
+                    <motion.div
+                      className="svw-features-drawer"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
                     >
-                      {project.icon}
+                      <ul>
+                        {activeProject.features.map((feat) => (
+                          <li key={feat}>
+                            <Sparkles size={13} aria-hidden="true" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </motion.div>
+                  )}
+                </AnimatePresence>
 
-                    <small>{project.category}</small>
-
-                    <h5>{project.subtitle}</h5>
-
-                    <div className="demo-line"></div>
-                    <div className="demo-line short"></div>
-
-                    <button>Explore →</button>
-
-                  </div>
-
-                  <div className="project-demo-grid">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-
+                <div className="svw-similar-cta-row">
+                  <button
+                    type="button"
+                    className="svw-text-link"
+                    onClick={() => handleWantSimilar(activeProject)}
+                  >
+                    Want a Website Like This?
+                    <ArrowUpRight size={15} />
+                  </button>
                 </div>
-
               </motion.div>
+            </AnimatePresence>
 
-              <motion.div
-                className="project-mobile"
-                animate={{ y: [0, -10, 0] }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+            <div className="svw-showroom-pager">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous concept project"
               >
-                <div className="mobile-notch"></div>
+                <ChevronLeft size={18} />
+              </button>
+              <span>
+                {activeProject.id} / 0{PROJECTS_DATA.length}
+              </span>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next concept project"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
 
-                <strong>{project.title}</strong>
-
-                <div className="mobile-art">
-                  {project.icon}
-                </div>
-
-                <div className="mobile-line"></div>
-                <div className="mobile-line small"></div>
-
-                <button>Explore</button>
-              </motion.div>
-
+          {/* 3D Laptop / Smartphone Interactive Device Column */}
+          <div className="svw-showroom-visual">
+            <div className="svw-device-toolbar">
+              <div className="svw-device-switcher" role="group" aria-label="Preview device">
+                <button
+                  type="button"
+                  className={viewMode === "desktop" ? "is-active" : ""}
+                  onClick={() => setViewMode("desktop")}
+                >
+                  <Laptop size={15} />
+                  Desktop 3D
+                </button>
+                <button
+                  type="button"
+                  className={viewMode === "mobile" ? "is-active" : ""}
+                  onClick={() => setViewMode("mobile")}
+                >
+                  <Smartphone size={15} />
+                  Mobile 3D
+                </button>
+              </div>
+              <span className="svw-demo-domain">{activeProject.domain}</span>
             </div>
 
-          </motion.article>
-        ))}
-
+            <Suspense
+              fallback={
+                <div className="svw-device-fallback">
+                  <div className="svw-device-fallback-screen">
+                    <span>{activeProject.category}</span>
+                    <h4>{activeProject.title}</h4>
+                    <p>{activeProject.subtitle}</p>
+                  </div>
+                </div>
+              }
+            >
+              <ProjectDeviceShowcase
+                project={activeProject}
+                viewMode={viewMode}
+              />
+            </Suspense>
+          </div>
+        </div>
       </div>
-
     </section>
   );
 }

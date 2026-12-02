@@ -1,90 +1,168 @@
-import { motion } from "motion/react";
+import { Suspense, lazy, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import {
-  Palette,
-  Code2,
+  ArrowUpRight,
+  Building2,
+  CreditCard,
+  Globe,
+  Layers,
+  LayoutDashboard,
+  Monitor,
+  Plus,
+  Minus,
   ShoppingBag,
   Smartphone,
-  ArrowUpRight,
 } from "lucide-react";
+import { BRAND_INFO, SERVICES_DATA } from "../data/portfolioData";
 
-const services = [
-  {
-    number: "01",
-    icon: <Palette />,
-    title: "UI/UX Design",
-    description:
-      "Thoughtful interfaces designed around real users, clear journeys and strong visual identity.",
-  },
-  {
-    number: "02",
-    icon: <Code2 />,
-    title: "Web Development",
-    description:
-      "Fast, responsive and interactive websites built with modern web technologies.",
-  },
-  {
-    number: "03",
-    icon: <ShoppingBag />,
-    title: "E-Commerce",
-    description:
-      "Beautiful online shopping experiences designed to make products easy to discover and explore.",
-  },
-  {
-    number: "04",
-    icon: <Smartphone />,
-    title: "Responsive Design",
-    description:
-      "Experiences that adapt naturally across desktop, tablet and mobile screens.",
-  },
-];
+const ServiceVisualStage = lazy(() => import("./three/ServiceVisualStage"));
 
-function Services() {
+const SERVICE_ICONS = {
+  browser: Monitor,
+  bag: ShoppingBag,
+  building: Building2,
+  dashboard: LayoutDashboard,
+  phone: Smartphone,
+  layers: Layers,
+  card: CreditCard,
+  globe: Globe,
+};
+
+function Services({ onSelectServiceEnquiry }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeService = SERVICES_DATA[activeIndex];
+
+  function handleEnquire(serviceTitle) {
+    onSelectServiceEnquiry?.(serviceTitle);
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   return (
-    <section className="services section" id="services">
-      <motion.div
-        className="section-heading"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        <span className="eyebrow">WHAT WE DO</span>
+    <section className="svw-services" id="services">
+      <div className="svw-container">
+        <motion.div
+          className="svw-section-header svw-section-header--light"
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65 }}
+        >
+          <span className="svw-eyebrow svw-eyebrow--burgundy">CAPABILITIES · 08 CORE SERVICES</span>
+          <div className="svw-header-split">
+            <h2>
+              Design that looks <em>intentional.</em>
+              <br />
+              Development that performs.
+            </h2>
+            <p>
+              From bespoke websites and e-commerce platforms to custom web
+              applications and launch setup, Shwara VWeb builds digital
+              solutions tailored to your business — delivered through clean
+              deployment and independent project handover.
+            </p>
+          </div>
+        </motion.div>
 
-        <h2>
-          Design that looks good.
-          <span> Development that works.</span>
-        </h2>
+        <div className="svw-services-layout">
+          {/* Interactive Editorial Accordion Index */}
+          <div className="svw-services-list" role="tablist" aria-label="Studio services">
+            {SERVICES_DATA.map((service, index) => {
+              const isActive = index === activeIndex;
+              const IconComponent = SERVICE_ICONS[service.visualType] || Monitor;
 
-        <p>
-          From the first idea to the final responsive experience, Shwara VWeb
-          combines design and development to create memorable digital products.
-        </p>
-      </motion.div>
+              return (
+                <div
+                  key={service.id}
+                  className={`svw-service-item ${isActive ? "is-active" : ""}`}
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls={`service-panel-${service.id}`}
+                    className="svw-service-trigger"
+                    onClick={() => setActiveIndex(index)}
+                    onMouseEnter={() => setActiveIndex(index)}
+                  >
+                    <div className="svw-service-trigger-left">
+                      <span className="svw-service-num">{service.number}</span>
+                      <span className="svw-service-icon-badge" aria-hidden="true">
+                        <IconComponent size={18} />
+                      </span>
+                      <div className="svw-service-title-group">
+                        <h3>{service.title}</h3>
+                        <small>{service.shortLabel}</small>
+                      </div>
+                    </div>
 
-      <div className="services-grid">
-        {services.map((service, index) => (
-          <motion.article
-            className="service-card"
-            key={service.title}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.12 }}
-            whileHover={{ y: -10 }}
-          >
-            <div className="service-top">
-              <span className="service-number">{service.number}</span>
+                    <span className="svw-service-toggle" aria-hidden="true">
+                      {isActive ? <Minus size={18} /> : <Plus size={18} />}
+                    </span>
+                  </button>
 
-              <div className="service-icon">{service.icon}</div>
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.div
+                        id={`service-panel-${service.id}`}
+                        role="tabpanel"
+                        className="svw-service-body"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <div className="svw-service-body-inner">
+                          <p>{service.summary}</p>
+                          <ul className="svw-service-highlights">
+                            {service.highlights.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                          <button
+                            type="button"
+                            className="svw-service-enquire-btn"
+                            onClick={() => handleEnquire(service.title)}
+                          >
+                            Enquire about {service.title}
+                            <ArrowUpRight size={15} />
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Sticky Single-Canvas 3D Showcase Stage */}
+          <div className="svw-services-stage-col">
+            <div className="svw-service-stage-card">
+              <div className="svw-stage-header">
+                <span>{activeService.number} / INTERACTIVE PREVIEW</span>
+                <strong>{activeService.title}</strong>
+              </div>
+
+              <Suspense
+                fallback={
+                  <div className="svw-service-fallback">
+                    <span>{activeService.number}</span>
+                    <strong>{activeService.shortLabel}</strong>
+                  </div>
+                }
+              >
+                <ServiceVisualStage activeService={activeService} />
+              </Suspense>
+
+              <p className="svw-stage-summary">{activeService.summary}</p>
             </div>
 
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
-
-            <span className="service-arrow">
-              Explore <ArrowUpRight size={17} />
-            </span>
-          </motion.article>
-        ))}
+            <aside className="svw-handover-notice" aria-label="Project handover policy">
+              <span>DEVELOPMENT &amp; HANDOVER MODEL</span>
+              <p>{BRAND_INFO.handoverPolicy}</p>
+            </aside>
+          </div>
+        </div>
       </div>
     </section>
   );
